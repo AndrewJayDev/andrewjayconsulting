@@ -1,1246 +1,1068 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrew Jay Consulting — Practical AI for Small Business</title>
-  <meta id="meta-desc" name="description" content="Andrew Jay Consulting helps small businesses implement practical, production-ready AI solutions — from WhatsApp agents to intelligent document processing and custom chatbots." />
+  <title>Clinician Payout Billing for Behavioral Health Practices | Andrew Jay Consulting</title>
+  <meta name="description" content="Clinician payout billing, therapist compensation reconciliation, and practice IT for behavioral health groups nationwide. HIPAA-compliant. Not insurance claims." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://andrewjayconsulting.com/" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://andrewjayconsulting.com" />
-  <meta id="og-title" property="og:title" content="Andrew Jay Consulting — Practical AI for Small Business" />
-  <meta id="og-desc" property="og:description" content="Practical, production-ready AI solutions for small businesses. WhatsApp agents, document processing, custom chatbots, and more." />
+  <meta property="og:site_name" content="Andrew Jay Consulting" />
+  <meta property="og:url" content="https://andrewjayconsulting.com/" />
+  <meta property="og:title" content="Clinician Payout Billing for Behavioral Health Practices | Andrew Jay Consulting" />
+  <meta property="og:description" content="Clinician payout billing, compensation reconciliation, and behavioral health practice IT for multi-clinician group practices across the United States." />
   <meta property="og:image" content="https://andrewjayconsulting.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Andrew Jay Consulting: clinician payout billing and behavioral health practice IT" />
+  <meta property="og:locale" content="en_US" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="tw-title" name="twitter:title" content="Andrew Jay Consulting — Practical AI for Small Business" />
-  <meta id="tw-desc" name="twitter:description" content="Practical, production-ready AI solutions for small businesses." />
+  <meta name="twitter:title" content="Clinician Payout Billing for Behavioral Health Practices | Andrew Jay Consulting" />
+  <meta name="twitter:description" content="Clinician payout billing, therapist compensation reconciliation, and behavioral health practice IT for group practices nationwide." />
+  <meta name="twitter:image" content="https://andrewjayconsulting.com/og-image.png" />
+  <meta name="twitter:image:alt" content="Andrew Jay Consulting: clinician payout billing and behavioral health practice IT" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="og-image.png" />
 
   <style>
-    /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:       #0a0f1e;
-      --navy-mid:   #0f1829;
-      --navy-card:  #141e35;
-      --navy-border:#1e2d4a;
-      --accent:     #3b82f6;
-      --accent-glow:#60a5fa;
-      --accent-dim: rgba(59,130,246,0.12);
-      --teal:       #14b8a6;
-      --text:       #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-dim:   #64748b;
-      --white:      #ffffff;
-      --radius:     12px;
-      --shadow:     0 4px 24px rgba(0,0,0,0.35);
-      --transition: 0.25s ease;
+      --navy: #16324a;
+      --navy-deep: #0f2436;
+      --slate: #3d4f61;
+      --ink: #1c2834;
+      --muted: #5b6b7a;
+      --line: #ddd6cc;
+      --line-strong: #c9c0b4;
+      --offwhite: #f6f3ee;
+      --cream: #fbf9f6;
+      --white: #ffffff;
+      --teal: #2f6f68;
+      --teal-deep: #245750;
+      --teal-soft: #e6f0ee;
+      --sage: #6d8a78;
+      --warn: #8a4b2f;
+      --warn-soft: #f6ece6;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(22, 50, 74, 0.08);
+      --max: 1120px;
     }
 
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; }
+    section, .hero { scroll-margin-top: 72px; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--navy);
-      color: var(--text);
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
       line-height: 1.65;
-      overflow-x: hidden;
+      font-size: 17px;
     }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent-glow); }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--teal-deep); text-decoration: none; }
+    a:hover { color: var(--navy); }
 
-    img, svg { display: block; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 8px 12px;
+      z-index: 2000;
+      border-radius: 6px;
+    }
+    .skip-link:focus { top: 12px; }
 
-    /* ===== SCROLLBAR ===== */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--navy); }
-    ::-webkit-scrollbar-thumb { background: var(--navy-border); border-radius: 3px; }
-
-    /* ===== UTILITY ===== */
     .container {
-      width: 100%;
-      max-width: 1120px;
+      width: min(100% - 40px, var(--max));
       margin: 0 auto;
-      padding: 0 24px;
     }
-    .section-label {
+
+    .eyebrow {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--teal);
       margin-bottom: 12px;
     }
-    .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-    .section-sub {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 560px;
-    }
-    .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
+
+    h1, h2, h3 {
+      font-family: "Source Serif 4", Georgia, serif;
+      color: var(--navy-deep);
+      line-height: 1.2;
+      font-weight: 600;
     }
 
-    /* ===== NAVBAR ===== */
-    #navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 0 24px;
-      height: 68px;
+    h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); margin-bottom: 14px; }
+    h3 { font-size: 1.2rem; }
+
+    .lead {
+      color: var(--slate);
+      font-size: 1.08rem;
+      max-width: 640px;
+    }
+
+    /* NAV */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled { border-bottom-color: var(--line); }
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(10,15,30,0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid transparent;
-      transition: border-color var(--transition), background var(--transition);
-    }
-    #navbar.scrolled {
-      border-bottom-color: var(--navy-border);
-      background: rgba(10,15,30,0.97);
-    }
-    .nav-logo {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.02em;
-    }
-    .nav-logo span { color: var(--accent); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 28px;
-    }
-    .nav-links a {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color var(--transition);
-    }
-    .nav-links a:hover { color: var(--white); }
-
-    /* Language toggle */
-    .lang-toggle {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: 8px;
-      padding: 3px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-    .lang-btn {
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      color: var(--text-dim);
-      transition: background var(--transition), color var(--transition);
-      border: none;
-      background: transparent;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: var(--white);
-    }
-    .lang-btn:hover:not(.active) { color: var(--text); }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-      background: none;
-      border: none;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: all var(--transition);
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile nav drawer */
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      top: 68px; left: 0; right: 0;
-      background: var(--navy-mid);
-      border-bottom: 1px solid var(--navy-border);
-      padding: 20px 24px 28px;
-      z-index: 999;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .mobile-nav.open { display: flex; }
-    .mobile-nav a {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text);
-      padding: 8px 0;
-      border-bottom: 1px solid var(--navy-border);
-    }
-
-    /* ===== HERO ===== */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 100px 0 60px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 100%);
-    }
-    .hero-glow {
-      position: absolute;
-      top: -10%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 400px;
-      background: radial-gradient(ellipse, rgba(59,130,246,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-dim);
-      border: 1px solid rgba(59,130,246,0.3);
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent-glow);
-      margin-bottom: 28px;
-    }
-    .hero-badge::before { content: '●'; font-size: 0.5rem; color: var(--teal); }
-    .hero-headline {
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 24px;
-    }
-    .hero-headline .highlight {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto 40px;
-      line-height: 1.7;
-    }
-    .hero-ctas {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
-      color: var(--white);
-      padding: 14px 28px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-      box-shadow: 0 0 0 0 rgba(59,130,246,0.5);
-    }
-    .btn-primary:hover {
-      background: var(--accent-glow);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(59,130,246,0.35);
-      color: var(--white);
-    }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--text);
-      padding: 14px 28px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--navy-border);
-      cursor: pointer;
-      transition: border-color var(--transition), color var(--transition), transform var(--transition);
-    }
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 48px;
-      margin-top: 64px;
-      flex-wrap: wrap;
-    }
-    .stat {
-      text-align: center;
-    }
-    .stat-num {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--white);
-      letter-spacing: -0.03em;
-    }
-    .stat-num span { color: var(--accent); }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-top: 2px;
-      font-weight: 500;
-    }
-    .scroll-hint {
-      margin-top: 60px;
-      display: flex;
-      justify-content: center;
-    }
-    .scroll-line {
-      width: 1px;
-      height: 48px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.4; transform: scaleY(1); }
-      50% { opacity: 1; transform: scaleY(1.1); }
-    }
-
-    /* ===== SERVICES ===== */
-    #services {
-      padding: 100px 0;
-      background: var(--navy-mid);
-      position: relative;
-    }
-    #services::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--navy-border), transparent);
-    }
-    .services-header {
-      margin-bottom: 56px;
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      min-height: 72px;
       gap: 20px;
     }
-    .service-card {
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: var(--radius);
-      padding: 32px;
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-      position: relative;
-      overflow: hidden;
+    .logo {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
     }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
+    .logo span { color: var(--teal); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .nav-cta:hover { background: var(--navy-deep); color: var(--white) !important; }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+    }
+    .menu-btn span {
+      display: block;
+      width: 18px;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--teal));
-      opacity: 0;
-      transition: opacity var(--transition);
+      background: var(--navy);
+      margin: 4px auto;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .service-card:hover {
-      border-color: rgba(59,130,246,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    .menu-btn.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-btn.open span:nth-child(2) { opacity: 0; }
+    .menu-btn.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--cream);
+      padding: 12px 0 20px;
     }
-    .service-card:hover::before { opacity: 1; }
-    .service-icon {
-      width: 52px;
-      height: 52px;
-      background: var(--accent-dim);
-      border: 1px solid rgba(59,130,246,0.2);
-      border-radius: 12px;
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: 12px 0;
+      color: var(--navy);
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(ellipse 70% 50% at 100% 0%, rgba(47, 111, 104, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--offwhite) 0%, var(--cream) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      color: var(--slate);
+      font-size: 1.15rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 9px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--navy-deep); color: var(--white); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+    .hero-points {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .hero-points span::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .hero-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .pillar-mini {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .pillar-mini:first-of-type { border-top: 0; padding-top: 0; }
+    .pillar-mini strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .pillar-mini p { color: var(--muted); font-size: 0.95rem; }
+
+    /* SECTIONS */
+    section { padding: 84px 0; }
+    .section-alt { background: var(--offwhite); }
+    .section-head { margin-bottom: 36px; }
+
+    .cards-3, .cards-2, .cards-4 {
+      display: grid;
+      gap: 18px;
+    }
+    .cards-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-2 { grid-template-columns: repeat(2, 1fr); }
+    .cards-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card p { color: var(--slate); margin-top: 8px; font-size: 0.98rem; }
+    .icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
-    .service-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 10px;
-      line-height: 1.3;
+
+    .serve-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 28px;
+      margin-top: 28px;
     }
-    .service-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.65;
+    .serve-list li {
+      list-style: none;
+      padding-left: 22px;
+      position: relative;
+      color: var(--slate);
     }
-    .service-tag {
+    .serve-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .pillar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .pillar .tag {
       display: inline-block;
-      margin-top: 18px;
-      font-size: 0.72rem;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--teal);
-      padding: 3px 10px;
-      background: rgba(20,184,166,0.1);
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(20,184,166,0.2);
+      margin-bottom: 14px;
     }
+    .pillar h3 { font-size: 1.55rem; margin-bottom: 12px; }
+    .pillar > p { color: var(--slate); margin-bottom: 18px; }
+    .pillar ul { padding-left: 18px; color: var(--slate); }
+    .pillar li { margin-bottom: 8px; }
 
-    /* ===== ABOUT ===== */
-    #about {
-      padding: 100px 0;
-    }
-    .about-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .about-visual {
-      position: relative;
-    }
-    .about-box {
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: var(--radius);
-      padding: 32px;
-    }
-    .about-metric {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--navy-border);
-    }
-    .about-metric:last-child { border-bottom: none; }
-    .metric-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .metric-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .metric-bar {
-      flex: 1;
-      height: 6px;
-      background: var(--navy-border);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .metric-fill {
-      height: 100%;
-      border-radius: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--teal));
-      width: 0;
-      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
-    }
-    .metric-val {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-glow);
-      white-space: nowrap;
-    }
-    .about-content .section-title { margin-bottom: 20px; }
-    .about-text {
-      color: var(--text-muted);
-      font-size: 0.97rem;
-      line-height: 1.75;
-      margin-bottom: 18px;
-    }
-    .about-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
-    }
-    .badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
-
-    /* ===== PROCESS ===== */
-    #process {
-      padding: 100px 0;
-      background: var(--navy-mid);
-      position: relative;
-    }
-    #process::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--navy-border), transparent);
-    }
-    .process-steps {
+    .steps {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      margin-top: 56px;
-      position: relative;
+      gap: 16px;
     }
-    .process-steps::before {
-      content: '';
-      position: absolute;
-      top: 32px;
-      left: calc(12.5% + 16px);
-      right: calc(12.5% + 16px);
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), var(--teal));
-      opacity: 0.3;
-    }
-    .process-step {
-      text-align: center;
-      padding: 0 16px;
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
     }
     .step-num {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent-dim);
-      border: 2px solid rgba(59,130,246,0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--accent-glow);
-      margin: 0 auto 20px;
-      position: relative;
-      z-index: 1;
-    }
-    .step-title {
-      font-size: 0.95rem;
+      font-family: "Source Serif 4", Georgia, serif;
+      color: var(--teal);
+      font-size: 1.4rem;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .step-desc {
-      font-size: 0.83rem;
-      color: var(--text-dim);
-      line-height: 1.6;
+    .step p { color: var(--slate); margin-top: 8px; font-size: 0.96rem; }
+
+    .scope {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .scope-card {
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid var(--line);
+    }
+    .scope-yes { background: var(--teal-soft); border-color: #c5dbd7; }
+    .scope-no { background: var(--warn-soft); border-color: #e4cfc3; }
+    .scope-card h3 { margin-bottom: 14px; }
+    .scope-card ul { padding-left: 18px; }
+    .scope-card li { margin-bottom: 8px; color: var(--ink); }
+    .scope-note {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--slate);
     }
 
-    /* ===== CONTACT ===== */
-    #contact {
-      padding: 100px 0;
-    }
-    .contact-inner {
+    .trust-grid {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 64px;
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
-    .contact-info .section-title { margin-bottom: 16px; }
-    .contact-sub {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      line-height: 1.7;
+    .trust-card {
+      background: var(--navy);
+      color: #d7e2ea;
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .trust-card h3 { color: var(--white); margin-bottom: 10px; }
+    .trust-card p { color: #c5d2dc; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
     }
     .contact-detail {
       display: flex;
-      align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      margin-top: 16px;
+      color: var(--slate);
     }
-    .contact-detail .icon {
-      width: 36px;
-      height: 36px;
-      background: var(--accent-dim);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      flex-shrink: 0;
+    .contact-detail strong { display: block; color: var(--navy); }
+    .contact-detail a { text-decoration: underline; text-underline-offset: 3px; }
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
     }
-    .contact-form {
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: var(--radius);
-      padding: 36px;
+    .phi-notice {
+      background: var(--warn-soft);
+      border: 1px solid #e4cfc3;
+      color: var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
-    .form-group {
-      margin-bottom: 18px;
-    }
-    .form-group label {
+    .form-group { margin-bottom: 14px; }
+    label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 7px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
     }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
+    input, select, textarea {
       width: 100%;
-      background: var(--navy);
-      border: 1px solid var(--navy-border);
+      border: 1px solid var(--line-strong);
       border-radius: 8px;
-      padding: 12px 16px;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-      resize: none;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--cream);
     }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder {
-      color: var(--text-dim);
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(47, 111, 104, 0.28);
+      border-color: var(--teal);
     }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
-    }
-    .form-group textarea { min-height: 120px; }
+    textarea { min-height: 120px; resize: vertical; }
     .form-note {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      margin-top: 14px;
-      text-align: center;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
-    .form-note a { color: var(--accent); }
+    .form-note a { text-decoration: underline; text-underline-offset: 3px; }
     .form-success {
       display: none;
       text-align: center;
-      padding: 28px;
+      padding: 28px 8px;
     }
-    .form-success .check { font-size: 2.5rem; margin-bottom: 12px; }
-    .form-success h3 { color: var(--white); margin-bottom: 8px; }
-    .form-success p { color: var(--text-muted); font-size: 0.9rem; }
+    .form-success h3 { margin-bottom: 8px; }
+    .form-success p { color: var(--slate); }
 
-    /* ===== FOOTER ===== */
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .faq-item h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .faq-item p { color: var(--slate); }
+    .panel-title {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--navy-deep);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
     footer {
-      background: var(--navy-mid);
-      border-top: 1px solid var(--navy-border);
-      padding: 40px 0;
+      background: var(--navy-deep);
+      color: #c5d2dc;
+      padding: 36px 0;
     }
     .footer-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
     }
     .footer-logo {
-      font-size: 1rem;
-      font-weight: 800;
+      font-family: "Source Serif 4", Georgia, serif;
       color: var(--white);
+      font-weight: 700;
     }
-    .footer-logo span { color: var(--accent); }
-    .footer-copy {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-    }
+    footer a { color: #d7e2ea; }
     .footer-links {
       display: flex;
-      gap: 24px;
+      gap: 18px;
       list-style: none;
+      flex-wrap: wrap;
     }
-    .footer-links a {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      transition: color var(--transition);
-    }
-    .footer-links a:hover { color: var(--text); }
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 900px) {
-      .about-inner,
-      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-      .process-steps { grid-template-columns: repeat(2, 1fr); }
-      .process-steps::before { display: none; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
+    @media (max-width: 960px) {
+      .hero-grid, .pillars, .scope, .contact-grid, .cards-3, .trust-grid, .steps, .cards-4 {
+        grid-template-columns: 1fr;
+      }
+      .cards-2, .serve-list { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .menu-btn { display: inline-block; }
+      .hero { padding-top: 48px; }
+      section { padding: 64px 0; }
     }
-    @media (max-width: 600px) {
-      .hero-stats { gap: 28px; }
-      .services-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .process-steps { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
-      .footer-links { justify-content: center; }
-      #hero { padding: 100px 0 60px; }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .container { width: min(100% - 28px, var(--max)); }
+      .hero-actions .btn { width: 100%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://andrewjayconsulting.com/#organization",
+        "name": "Andrew Jay Consulting",
+        "url": "https://andrewjayconsulting.com/",
+        "image": "https://andrewjayconsulting.com/og-image.png",
+        "email": "andrew@andrewjayconsulting.com",
+        "telephone": "+543513191994",
+        "description": "Andrew Jay Consulting provides clinician payout billing, therapist compensation reconciliation, and behavioral health practice IT services for multi-clinician group practices nationwide in the United States.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "knowsAbout": [
+          "Clinician payout billing",
+          "Therapist compensation reconciliation",
+          "Behavioral health practice IT"
+        ],
+        "makesOffer": [
+          { "@id": "https://andrewjayconsulting.com/#payout-billing" },
+          { "@id": "https://andrewjayconsulting.com/#practice-it" }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://andrewjayconsulting.com/#payout-billing",
+        "name": "Clinician payout billing and compensation reconciliation",
+        "serviceType": "Clinician payout billing",
+        "provider": { "@id": "https://andrewjayconsulting.com/#organization" },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "description": "Calculating clinician payouts from session logs, timesheets, license-tier rates, contractor and W-2 splits, and multi-modality schedules, then producing reconciled payout summaries and clinician statements. This service is not insurance claims submission, clearinghouse billing, or denials management.",
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Multi-clinician behavioral health and counseling group practices"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://andrewjayconsulting.com/#practice-it",
+        "name": "Behavioral health practice IT services",
+        "serviceType": "Healthcare practice IT",
+        "provider": { "@id": "https://andrewjayconsulting.com/#organization" },
+        "areaServed": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "description": "Practical IT support for multi-clinician behavioral health and counseling group practices, including internal tools, workflows, automation, integrations, and HIPAA-conscious infrastructure and operations.",
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "Multi-clinician behavioral health and counseling group practices"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://andrewjayconsulting.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is clinician payout billing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clinician payout billing is the work of calculating what each clinician should be paid from session logs, timesheets, license-tier rates, contractor or W-2 splits, and modality schedules, then reconciling those amounts into payout summaries and clinician statements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you submit insurance claims or manage denials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Andrew Jay Consulting handles clinician payout billing and practice operations support. We do not submit insurance claims, work clearinghouses, or manage denials."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is this work for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Founders, directors of operations, clinical directors, and practice administrators at multi-clinician behavioral health and counseling group practices, typically with 15 to 100+ licensed clinicians, serving practices nationwide across the United States."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you also provide behavioral health practice IT services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Alongside clinician payout billing, we provide practical healthcare practice IT support, internal tools and workflows, automation, integrations, and HIPAA-conscious infrastructure and operations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is clinician payout processing handled in a HIPAA-compliant workflow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All clinician payout processing runs inside a dedicated HIPAA-compliant workflow. Please do not include PHI or patient information in the website contact form."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== NAVBAR ===== -->
-  <nav id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-logo">Andrew<span>Jay</span></div>
-
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
-        <li><a href="#process" data-en="Process" data-es="Proceso">Process</a></li>
-        <li><a href="#about" data-en="About" data-es="Acerca de">About</a></li>
-        <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
-      </ul>
-
-      <div class="lang-toggle" role="group" aria-label="Language selection">
-        <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-label="Switch to English">EN</button>
-        <button class="lang-btn" id="btn-es" onclick="setLang('es')" aria-label="Cambiar a Español">ES</button>
-      </div>
-
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="logo" href="#top">Andrew Jay <span>Consulting</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#serve">Who we serve</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact" class="nav-cta">Request a consultation</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
-
-  <!-- Mobile nav -->
-  <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
-    <a href="#services" onclick="toggleMenu()" data-en="Services" data-es="Servicios">Services</a>
-    <a href="#process" onclick="toggleMenu()" data-en="Process" data-es="Proceso">Process</a>
-    <a href="#about" onclick="toggleMenu()" data-en="About" data-es="Acerca de">About</a>
-    <a href="#contact" onclick="toggleMenu()" data-en="Contact" data-es="Contacto">Contact</a>
-  </div>
-
-  <!-- ===== HERO ===== -->
-  <section id="hero" aria-labelledby="hero-heading">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero-content">
-
-        <div class="hero-badge fade-up">
-          <span data-en="Practical AI for Small Businesses" data-es="IA práctica para pequeñas empresas">Practical AI for Small Businesses</span>
-        </div>
-
-        <h1 class="hero-headline fade-up" id="hero-heading">
-          <span data-en='AI and automation built for businesses that need <span class="highlight">real operational results</span>' data-es='Automatización e IA aplicada para negocios que necesitan <span class="highlight">resultados reales</span>'>AI and automation built for businesses that need <span class="highlight">real operational results</span></span>
-        </h1>
-
-        <p class="hero-sub fade-up" data-en="I design and implement AI and automation solutions for small businesses that want to save time, respond faster, and reduce manual work. No bloated tools that go unused later — just systems connected to real workflows and ready for production." data-es="Diseño e implemento soluciones de IA y automatización para pequeñas empresas que quieren ahorrar tiempo, responder más rápido y operar con menos trabajo manual. Nada de herramientas que después nadie usa: sistemas conectados con tus procesos reales y listos para producción.">
-          I design and implement AI and automation solutions for small businesses that want to save time, respond faster, and reduce manual work. No bloated tools that go unused later — just systems connected to real workflows and ready for production.
-        </p>
-
-        <div class="hero-ctas fade-up">
-          <a href="#contact" class="btn-primary">
-            <span data-en="Book a Discovery Call" data-es="Agendar diagnóstico">Book a Discovery Call</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#services" class="btn-secondary">
-            <span data-en="View Services" data-es="Ver servicios">View Services</span>
-          </a>
-        </div>
-
-        <div class="hero-stats fade-up">
-          <div class="stat">
-            <div class="stat-label" data-en="Production-ready systems" data-es="Infraestructura lista para producción">Production-ready systems</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label" data-en="AWS, Azure, and integrated automation" data-es="AWS, Azure y automatización integrada">AWS, Azure, and integrated automation</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label" data-en="Built for efficiency, operations, and measurable value" data-es="Enfoque en eficiencia, operación y retorno real">Built for efficiency, operations, and measurable value</div>
-          </div>
-        </div>
-
-        <div class="scroll-hint" aria-hidden="true"><div class="scroll-line"></div></div>
+    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <div class="container">
+        <a href="#serve">Who we serve</a>
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#scope">Scope</a>
+        <a href="#experience">Experience</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Request a consultation</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ===== SERVICES ===== -->
-  <section id="services" aria-labelledby="services-heading">
-    <div class="container">
-      <div class="services-header">
-        <span class="section-label fade-up" data-en="What I Build" data-es="Qué construyo">What I Build</span>
-        <h2 class="section-title fade-up" id="services-heading" data-en="AI and automation solutions designed around real operations" data-es="Soluciones de IA y automatización orientadas a operación">AI and automation solutions designed around real operations</h2>
-        <p class="section-sub fade-up" data-en="Every implementation starts with a specific business process. The goal is not to add AI for the sake of it, but to solve real bottlenecks, reduce manual work, and improve response speed, visibility, and operational control." data-es="Cada implementación parte de un proceso concreto de tu negocio. El objetivo no es &quot;sumar IA&quot; por moda, sino resolver cuellos de botella reales, reducir trabajo manual y mejorar la velocidad de respuesta y el control operativo.">
-          Every implementation starts with a specific business process. The goal is not to add AI for the sake of it, but to solve real bottlenecks, reduce manual work, and improve response speed, visibility, and operational control.
-        </p>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Behavioral health group practices · Nationwide</p>
+          <h1 id="hero-heading">Clinician payout billing<br>and behavioral health practice IT.</h1>
+          <p class="hero-sub">Andrew Jay Consulting supports multi-clinician behavioral health and counseling practices with therapist compensation reconciliation and practical IT for the systems those practices run on.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request a consultation</a>
+            <a class="btn btn-secondary" href="#services">View services</a>
+          </div>
+          <div class="hero-points">
+            <span>8+ years in clinician payout billing</span>
+            <span>HIPAA-compliant payout workflow</span>
+            <span>Practices across the United States</span>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Two service pillars">
+          <p class="panel-title">Two operating pillars</p>
+          <div class="pillar-mini">
+            <strong>Clinician payout billing</strong>
+            <p>Session logs, license-tier rates, contractor and W-2 splits, discrepancy review, and clean clinician statements.</p>
+          </div>
+          <div class="pillar-mini">
+            <strong>Practice IT services</strong>
+            <p>Healthcare practice IT support, internal tools, workflow automation, integrations, and HIPAA-conscious operations.</p>
+          </div>
+        </aside>
       </div>
+    </section>
 
-      <div class="services-grid">
-
-        <!-- Card 1 -->
-        <article class="service-card fade-up">
-          <div class="service-icon" aria-hidden="true">💬</div>
-          <h3 class="service-name" data-en="Automated WhatsApp and digital channel response" data-es="Atención automática por WhatsApp y canales digitales">Automated WhatsApp and digital channel response</h3>
-          <p class="service-desc" data-en="I implement assistants that handle common questions, qualify incoming leads, capture useful data, and route only the right cases for human follow-up." data-es="Implemento asistentes que responden consultas frecuentes, califican contactos, capturan datos y derivan solo los casos que realmente necesitan atención humana.">
-            I implement assistants that handle common questions, qualify incoming leads, capture useful data, and route only the right cases for human follow-up.
-          </p>
-          <span class="service-tag" data-en="Customer Response" data-es="Atención y captación">Customer Response</span>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="service-card fade-up">
-          <div class="service-icon" aria-hidden="true">📄</div>
-          <h3 class="service-name" data-en="Intelligent document processing" data-es="Procesamiento inteligente de documentos">Intelligent document processing</h3>
-          <p class="service-desc" data-en="I automate reading and data extraction from forms, invoices, files, and operational documents to reduce manual entry, mistakes, and delays." data-es="Automatizo la lectura y extracción de datos desde formularios, facturas, archivos y documentos operativos para reducir carga manual, errores y demoras.">
-            I automate reading and data extraction from forms, invoices, files, and operational documents to reduce manual entry, mistakes, and delays.
-          </p>
-          <span class="service-tag" data-en="Efficiency" data-es="Eficiencia">Efficiency</span>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="service-card fade-up">
-          <div class="service-icon" aria-hidden="true">🤖</div>
-          <h3 class="service-name" data-en="Custom AI assistants for customers or internal use" data-es="Asistentes con IA para clientes o uso interno">Custom AI assistants for customers or internal use</h3>
-          <p class="service-desc" data-en="I build tailored assistants that answer questions, guide workflows, surface information, and speed up repetitive day-to-day tasks." data-es="Desarrollo asistentes a medida para responder preguntas, guiar procesos, consultar información y acelerar tareas repetitivas en la operación diaria.">
-            I build tailored assistants that answer questions, guide workflows, surface information, and speed up repetitive day-to-day tasks.
-          </p>
-          <span class="service-tag" data-en="Productivity" data-es="Productividad">Productivity</span>
-        </article>
-
-        <!-- Card 4 -->
-        <article class="service-card fade-up">
-          <div class="service-icon" aria-hidden="true">🗺️</div>
-          <h3 class="service-name" data-en="Process diagnostics and automation planning" data-es="Diagnóstico de procesos y oportunidades de automatización">Process diagnostics and automation planning</h3>
-          <p class="service-desc" data-en="I review how your operation works today and identify where AI and automation can create meaningful gains in time, cost, service, or follow-through." data-es="Analizo cómo funciona tu operación actual y detecto dónde la IA y la automatización pueden generar impacto concreto en tiempo, costos, atención o seguimiento.">
-            I review how your operation works today and identify where AI and automation can create meaningful gains in time, cost, service, or follow-through.
-          </p>
-          <span class="service-tag" data-en="Strategy" data-es="Estrategia">Strategy</span>
-        </article>
-
-        <!-- Card 5 -->
-        <article class="service-card fade-up">
-          <div class="service-icon" aria-hidden="true">📈</div>
-          <h3 class="service-name" data-en="CRM and sales workflow automation" data-es="Automatización comercial y CRM">CRM and sales workflow automation</h3>
-          <p class="service-desc" data-en="I connect forms, pipelines, follow-ups, and reminders so opportunities do not get lost because of manual work or fragmented processes." data-es="Conecto formularios, pipelines, seguimientos y recordatorios para que no se pierdan oportunidades por tareas manuales o procesos desordenados.">
-            I connect forms, pipelines, follow-ups, and reminders so opportunities do not get lost because of manual work or fragmented processes.
-          </p>
-          <span class="service-tag" data-en="Sales Operations" data-es="Ventas">Sales Operations</span>
-        </article>
-
-        <!-- Card 6 -->
-        <article class="service-card fade-up">
-          <div class="service-icon" aria-hidden="true">📊</div>
-          <h3 class="service-name" data-en="Automated dashboards and reporting" data-es="Dashboards y reportes automatizados">Automated dashboards and reporting</h3>
-          <p class="service-desc" data-en="I centralize data and build useful dashboards and reports so you can track key metrics without depending on scattered spreadsheets or manual updates." data-es="Centralizo datos y construyo paneles e informes útiles para que puedas ver métricas clave sin depender de planillas dispersas o actualizaciones manuales.">
-            I centralize data and build useful dashboards and reports so you can track key metrics without depending on scattered spreadsheets or manual updates.
-          </p>
-          <span class="service-tag" data-en="Analytics" data-es="Análisis">Analytics</span>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT ===== -->
-  <section id="about" aria-labelledby="about-heading">
-    <div class="container">
-      <div class="about-inner">
-
-        <div class="about-visual fade-up" aria-hidden="true">
-          <div class="about-box">
-            <div class="about-metric">
-              <div class="metric-label" data-en="Cloud Infrastructure Expertise" data-es="Experiencia en Infraestructura Cloud">Cloud Infrastructure Expertise</div>
-              <div class="metric-bar-wrap">
-                <div class="metric-bar"><div class="metric-fill" data-width="92"></div></div>
-                <span class="metric-val">AWS &amp; Azure</span>
-              </div>
-            </div>
-            <div class="about-metric">
-              <div class="metric-label" data-en="Production-Ready Systems" data-es="Sistemas Listos para Producción">Production-Ready Systems</div>
-              <div class="metric-bar-wrap">
-                <div class="metric-bar"><div class="metric-fill" data-width="88"></div></div>
-                <span class="metric-val">88%</span>
-              </div>
-            </div>
-            <div class="about-metric">
-              <div class="metric-label" data-en="Cost Reduction Focus" data-es="Enfoque en Reducción de Costos">Cost Reduction Focus</div>
-              <div class="metric-bar-wrap">
-                <div class="metric-bar"><div class="metric-fill" data-width="95"></div></div>
-                <span class="metric-val">95%</span>
-              </div>
-            </div>
-            <div class="about-metric">
-              <div class="metric-label" data-en="Maintainability Priority" data-es="Prioridad en Mantenibilidad">Maintainability Priority</div>
-              <div class="metric-bar-wrap">
-                <div class="metric-bar"><div class="metric-fill" data-width="90"></div></div>
-                <span class="metric-val">90%</span>
-              </div>
-            </div>
-          </div>
+    <section id="serve" aria-labelledby="serve-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Who we serve</p>
+          <h2 id="serve-heading">Multi-clinician behavioral health practices we serve.</h2>
+          <p class="lead">We work with founders, directors of operations, clinical directors, and practice administrators at behavioral health and counseling groups with 15 to 100+ licensed clinicians.</p>
         </div>
-
-        <div class="about-content fade-up">
-          <span class="section-label" data-en="About" data-es="Acerca de">About</span>
-          <h2 class="section-title" id="about-heading" data-en="Serious implementation, no empty promises" data-es="Implementación seria, sin promesas vacías">Serious implementation, no empty promises</h2>
-
-          <p class="about-text" data-en="I work independently with small businesses that need to solve specific operational problems using AI and automation. My focus is on building useful systems that fit the tools and workflows already in place — without inflated project scope, unnecessary complexity, or solutions that are difficult to maintain." data-es="Trabajo de manera independiente con pequeñas empresas que necesitan resolver problemas operativos concretos con IA y automatización. Me enfoco en construir soluciones útiles, conectadas con las herramientas y procesos que ya usan, evitando proyectos inflados, complejidad innecesaria y sistemas difíciles de mantener.">
-            I work independently with small businesses that need to solve specific operational problems using AI and automation. My focus is on building useful systems that fit the tools and workflows already in place — without inflated project scope, unnecessary complexity, or solutions that are difficult to maintain.
-          </p>
-
-          <p class="about-text" data-en="My approach is practical: understand how the business operates, identify where friction exists, design the right solution, and implement it with sound technical judgment and a clear focus on real usage. I do not sell hype or lab demos. I build systems that make sense in the real world, support day-to-day operations, and aim to create measurable improvements in time, responsiveness, organization, and efficiency." data-es="Mi enfoque es práctico: entender cómo funciona el negocio, detectar dónde hay fricción, diseñar una solución adecuada e implementarla con criterio técnico y foco en uso real. No vendo humo ni demos de laboratorio. Construyo sistemas que tienen sentido para la operación y que buscan generar impacto medible en tiempo, respuesta, organización y eficiencia.">
-            My approach is practical: understand how the business operates, identify where friction exists, design the right solution, and implement it with sound technical judgment and a clear focus on real usage. I do not sell hype or lab demos. I build systems that make sense in the real world, support day-to-day operations, and aim to create measurable improvements in time, responsiveness, organization, and efficiency.
-          </p>
-
-          <div class="about-badges">
-            <div class="badge"><span class="dot"></span> AWS</div>
-            <div class="badge"><span class="dot"></span> Azure</div>
-            <div class="badge"><span class="dot"></span> Python</div>
-            <div class="badge"><span class="dot"></span> OpenAI / Claude</div>
-            <div class="badge"><span class="dot"></span> LangChain</div>
-            <div class="badge"><span class="dot"></span> Business APIs</div>
-            <div class="badge"><span class="dot"></span> WhatsApp Cloud API</div>
-            <div class="badge"><span class="dot"></span> Process Automation</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PROCESS ===== -->
-  <section id="process" aria-labelledby="process-heading">
-    <div class="container">
-      <div style="text-align:center;margin-bottom:0">
-        <span class="section-label fade-up" data-en="How I Work" data-es="Cómo trabajo">How I Work</span>
-        <h2 class="section-title fade-up" id="process-heading" style="margin:0 auto 12px" data-en="From diagnosis to implementation" data-es="Del diagnóstico a la implementación">From diagnosis to implementation</h2>
-        <p class="section-sub fade-up" style="margin:0 auto" data-en="A simple, direct process for turning an operational need into a useful solution without unnecessary bureaucracy." data-es="Un proceso simple y directo para convertir una necesidad operativa en una solución útil, sin burocracia innecesaria.">A simple, direct process for turning an operational need into a useful solution without unnecessary bureaucracy.</p>
-      </div>
-
-      <div class="process-steps">
-        <div class="process-step fade-up">
-          <div class="step-num">01</div>
-          <h3 class="step-title" data-en="Diagnosis" data-es="Diagnóstico">Diagnosis</h3>
-          <p class="step-desc" data-en="I review your current process, identify bottlenecks, and define where automation or AI can create real value." data-es="Reviso tu proceso actual, identifico cuellos de botella y defino dónde la automatización o la IA pueden generar valor real.">I review your current process, identify bottlenecks, and define where automation or AI can create real value.</p>
-        </div>
-        <div class="process-step fade-up">
-          <div class="step-num">02</div>
-          <h3 class="step-title" data-en="Proposal and scope" data-es="Propuesta y alcance">Proposal and scope</h3>
-          <p class="step-desc" data-en="You receive a clear proposal with the goal, recommended solution, timeline, scope, and implementation approach." data-es="Recibís una propuesta clara con objetivo, solución sugerida, tiempos, alcance y forma de implementación.">You receive a clear proposal with the goal, recommended solution, timeline, scope, and implementation approach.</p>
-        </div>
-        <div class="process-step fade-up">
-          <div class="step-num">03</div>
-          <h3 class="step-title" data-en="Build and integration" data-es="Construcción e integración">Build and integration</h3>
-          <p class="step-desc" data-en="I develop the solution and connect it to your current tools, data, and workflow." data-es="Desarrollo la solución y la conecto con tus herramientas, datos y flujo de trabajo actual.">I develop the solution and connect it to your current tools, data, and workflow.</p>
-        </div>
-        <div class="process-step fade-up">
-          <div class="step-num">04</div>
-          <h3 class="step-title" data-en="Delivery and support" data-es="Entrega y soporte">Delivery and support</h3>
-          <p class="step-desc" data-en="I handle testing, documentation, and final adjustments so the system is ready to use with confidence." data-es="Realizo pruebas, documentación y ajustes finales para que el sistema quede listo para usarse con confianza.">I handle testing, documentation, and final adjustments so the system is ready to use with confidence.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact" aria-labelledby="contact-heading">
-    <div class="container">
-      <div class="contact-inner">
-
-        <div class="contact-info fade-up">
-          <span class="section-label" data-en="Contact" data-es="Contacto">Contact</span>
-          <h2 class="section-title" id="contact-heading" data-en="Let's talk about the process you want to improve" data-es="Hablemos del proceso que querés mejorar">Let's talk about the process you want to improve</h2>
-          <p class="contact-sub" data-en="If you are currently losing time to repetitive tasks, manual entry, disorganized follow-up, slow responses, or unclear reporting, we can review whether automation makes sense. The first conversation is meant to understand your situation, identify practical opportunities, and determine the best next step." data-es="Si hoy estás perdiendo tiempo con tareas repetitivas, carga manual, seguimientos desordenados, respuestas lentas o reportes poco claros, podemos revisar si tiene sentido automatizarlo. La primera conversación sirve para entender tu situación, detectar oportunidades concretas y evaluar el mejor próximo paso.">
-            If you are currently losing time to repetitive tasks, manual entry, disorganized follow-up, slow responses, or unclear reporting, we can review whether automation makes sense. The first conversation is meant to understand your situation, identify practical opportunities, and determine the best next step.
-          </p>
-
-          <div class="contact-detail">
-            <div class="icon">✉️</div>
-            <a href="mailto:andrew@andrewjayconsulting.com">andrew@andrewjayconsulting.com</a>
-          </div>
-          <div class="contact-detail">
-            <div class="icon">📱</div>
-            <a href="https://wa.me/543513191994" target="_blank" rel="noopener" data-en="WhatsApp: +54 351 319-1994" data-es="WhatsApp: +54 351 319-1994">WhatsApp: +54 351 319-1994</a>
-          </div>
-          <div class="contact-detail">
-            <div class="icon">🌐</div>
-            <span>andrewjayconsulting.com</span>
-          </div>
-          <div class="contact-detail">
-            <div class="icon">📍</div>
-            <span data-en="Available for remote projects" data-es="Disponible para proyectos remotos">Available for remote projects</span>
-          </div>
-        </div>
-
-        <div class="contact-form fade-up">
-          <form id="contact-form" action="https://formspree.io/f/xlgppaej" method="POST" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name" data-en="Name" data-es="Nombre">Name</label>
-                <input type="text" id="name" name="name" required data-en-placeholder="Jane Smith" data-es-placeholder="Ana García" placeholder="Jane Smith" />
-              </div>
-              <div class="form-group">
-                <label for="email" data-en="Email Address" data-es="Correo Electrónico">Email Address</label>
-                <input type="email" id="email" name="email" required data-en-placeholder="jane@company.com" data-es-placeholder="ana@empresa.com" placeholder="jane@company.com" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="business" data-en="Business / industry" data-es="Negocio / industria">Business / industry</label>
-              <input type="text" id="business" name="business" data-en-placeholder="e.g. Real estate agency, law firm, restaurant group..." data-es-placeholder="p. ej. Agencia de bienes raíces, despacho legal, grupo restaurantero..." placeholder="e.g. Real estate agency, law firm, restaurant group..." />
-            </div>
-            <div class="form-group">
-              <label for="message" data-en="What process would you like to improve or automate?" data-es="¿Qué proceso te gustaría automatizar o mejorar?">What process would you like to improve or automate?</label>
-              <textarea id="message" name="message" required data-en-placeholder="Briefly describe your current process, the main issue, and what you would like to improve." data-es-placeholder="Describí brevemente el proceso actual, el problema principal y qué te gustaría mejorar." placeholder="Briefly describe your current process, the main issue, and what you would like to improve."></textarea>
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%;justify-content:center">
-              <span data-en="Send inquiry" data-es="Enviar consulta">Send inquiry</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <p class="form-note">
-              <span data-en="You will get a direct personal response. No obligation in the initial conversation." data-es="Te respondo de forma directa y personal. Sin compromiso en la primera conversación.">You will get a direct personal response. No obligation in the initial conversation.</span>
-            </p>
-          </form>
-          <div class="form-success" id="form-success">
-            <div class="check">✅</div>
-            <h3 data-en="Message Sent!" data-es="¡Mensaje Enviado!">Message Sent!</h3>
-            <p data-en="Thanks for reaching out. I'll get back to you within one business day." data-es="Gracias por escribir. Te responderé dentro de un día hábil.">Thanks for reaching out. I'll get back to you within one business day.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer role="contentinfo">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-logo">Andrew<span>Jay</span> Consulting</div>
-        <p class="footer-copy" data-en="© 2026 Andrew Jay Consulting. All rights reserved." data-es="© 2026 Andrew Jay Consulting. Todos los derechos reservados.">© 2026 Andrew Jay Consulting. All rights reserved.</p>
-        <ul class="footer-links">
-          <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
-          <li><a href="#process" data-en="Process" data-es="Proceso">Process</a></li>
-          <li><a href="#about" data-en="About" data-es="Acerca de">About</a></li>
-          <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
-          <li><a href="mailto:andrew@andrewjayconsulting.com">Email</a></li>
+        <ul class="serve-list">
+          <li>LCSWs, LMSWs, LMHCs, LMFTs, psychologists, and psychiatric providers</li>
+          <li>Multiple offices, statewide telehealth, and school-based or community programs</li>
+          <li>Tiered licensure rates and mixed contractor / W-2 compensation models</li>
+          <li>Mixed Medicaid, Medicare, and commercial payer environments</li>
+          <li>Pay cycles that depend on session logs, timesheets, and modality schedules</li>
+          <li>Operations teams that need reliable systems as well as accurate payouts</li>
         </ul>
       </div>
+    </section>
+
+    <section class="section-alt" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-heading">Clinician payout billing and healthcare practice IT.</h2>
+          <p class="lead">Clinician payout billing remains a specialized core service. Practice IT sits alongside it so operations leaders can get both compensation accuracy and the systems support those practices need.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar">
+            <span class="tag">Pillar one</span>
+            <h3>Clinician payout billing and therapist compensation reconciliation</h3>
+            <p>We calculate clinician payouts from the records your practice already produces, flag discrepancies before payday, and deliver summaries leadership and clinicians can trust.</p>
+            <ul>
+              <li>Payout calculation from session logs, timesheets, and modality schedules</li>
+              <li>License-tier rates and contractor / W-2 compensation splits</li>
+              <li>Discrepancy review before funds are released</li>
+              <li>Clean payout summaries and clinician statements</li>
+              <li>A dedicated HIPAA-compliant payout workflow</li>
+            </ul>
+          </article>
+          <article class="pillar">
+            <span class="tag">Pillar two</span>
+            <h3>Healthcare practice IT services</h3>
+            <p>We provide practical IT support tailored to multi-clinician behavioral health operations: the tools, workflows, and infrastructure that keep a growing practice running.</p>
+            <ul>
+              <li>Day-to-day healthcare practice IT support</li>
+              <li>Internal tools and operational workflows</li>
+              <li>Automation for repetitive administrative work</li>
+              <li>Integrations between the systems your teams already use</li>
+              <li>HIPAA-conscious infrastructure and operations</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="process-heading">How clinician payout reconciliation and practice IT work.</h2>
+          <p class="lead">Whether the engagement is payout reconciliation, practice IT, or both, the work follows the same disciplined sequence.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Consultation</h3>
+            <p>We review your practice structure, pay model or systems, and the operational problem you need solved.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Intake</h3>
+            <p>For payouts, we collect session logs, rates, and compensation rules. For IT, we map current tools, access, and workflow gaps.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Work the cycle</h3>
+            <p>We calculate and reconcile clinician payouts, or implement the agreed IT support, automation, or integration work.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">04</div>
+            <h3>Delivery</h3>
+            <p>You receive reconciled payout summaries and clinician statements, or a working IT change with a clear handoff for your team.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" id="scope" aria-labelledby="scope-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Scope clarity</p>
+          <h2 id="scope-heading">Clinician payouts and practice IT. Not insurance claims billing.</h2>
+          <p class="lead">Andrew Jay Consulting handles clinician payout billing and practice operations support. We do not submit insurance claims, work clearinghouses, or manage denials.</p>
+        </div>
+        <div class="scope">
+          <article class="scope-card scope-yes">
+            <h3>What we handle</h3>
+            <ul>
+              <li>Clinician payout calculation and compensation reconciliation</li>
+              <li>Rate, split, and schedule discrepancy review</li>
+              <li>Payout summaries and clinician statements</li>
+              <li>Practice IT support, internal tools, and workflow automation</li>
+              <li>System integrations and HIPAA-conscious operations</li>
+            </ul>
+          </article>
+          <article class="scope-card scope-no">
+            <h3>What we do not handle</h3>
+            <ul>
+              <li>Insurance claims submission</li>
+              <li>Clearinghouse billing</li>
+              <li>Denials management or appeals</li>
+              <li>Payer credentialing or revenue-cycle claims follow-up</li>
+              <li>Clinical care or treatment decisions</li>
+            </ul>
+          </article>
+        </div>
+        <p class="scope-note">If your team needs help getting clinicians paid accurately, or keeping practice systems reliable, that is the work we take on. Insurance billing is a separate function and stays outside our scope.</p>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Experience &amp; compliance</p>
+          <h2 id="experience-heading">8+ years of clinician payout billing, with a HIPAA-conscious operating standard.</h2>
+          <p class="lead">The payout work is grounded in more than eight years of hands-on clinician compensation billing for high-volume behavioral health practices. IT work follows the same operational caution around sensitive practice data.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <h3>8+ years of payout billing</h3>
+            <p>Hands-on experience managing clinician payout billing for high-volume behavioral health practices, including tiered rates, mixed employment models, and multi-modality schedules.</p>
+          </article>
+          <article class="trust-card">
+            <h3>HIPAA-compliant payout workflow</h3>
+            <p>All clinician payout processing runs inside a dedicated HIPAA-compliant workflow. Practice IT work is handled with HIPAA-conscious infrastructure and access practices.</p>
+          </article>
+          <article class="trust-card">
+            <h3>Pay-cycle reliability</h3>
+            <p>The goal of each payout cycle is a reconciled result: discrepancies flagged, summaries prepared, and clinician statements ready for a dependable turnaround.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-heading">Common questions about clinician payout billing and practice IT.</h2>
+          <p class="lead">Short answers for practice leaders comparing payout support, insurance billing, and healthcare practice IT.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>What is clinician payout billing?</h3>
+            <p>Clinician payout billing is the work of calculating what each clinician should be paid from session logs, timesheets, license-tier rates, contractor or W-2 splits, and modality schedules, then reconciling those amounts into payout summaries and clinician statements.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Do you submit insurance claims or manage denials?</h3>
+            <p>No. Andrew Jay Consulting handles clinician payout billing and practice operations support. We do not submit insurance claims, work clearinghouses, or manage denials.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Who is this work for?</h3>
+            <p>Founders, directors of operations, clinical directors, and practice administrators at multi-clinician behavioral health and counseling group practices, typically with 15 to 100+ licensed clinicians, serving practices nationwide across the United States.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Do you also provide behavioral health practice IT services?</h3>
+            <p>Yes. Alongside clinician payout billing, we provide practical healthcare practice IT support, internal tools and workflows, automation, integrations, and HIPAA-conscious infrastructure and operations.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is clinician payout processing handled in a HIPAA-compliant workflow?</h3>
+            <p>Yes. All clinician payout processing runs inside a dedicated HIPAA-compliant workflow. Please do not include PHI or patient information in the website contact form.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-heading">Request a consultation.</h2>
+          <p class="lead">Tell us about your practice, clinician count, and whether you need payout billing, IT support, or both. The first conversation is used to understand fit and next steps.</p>
+          <div class="contact-detail">
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:andrew@andrewjayconsulting.com">andrew@andrewjayconsulting.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div>
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/543513191994" target="_blank" rel="noopener">+54 351 319-1994</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div>
+              <strong>Coverage</strong>
+              Serving behavioral health group practices nationwide across the United States.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="phi-notice" role="note">
+            Please do not include PHI or any patient information in this form. Share only practice-level details needed to start a conversation.
+          </div>
+          <form id="contact-form" action="https://formspree.io/f/xlgppaej" method="POST" aria-label="Practice consultation inquiry form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="email">Work email</label>
+                <input id="email" name="email" type="email" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="practice">Practice name</label>
+                <input id="practice" name="practice" type="text" autocomplete="organization" />
+              </div>
+              <div class="form-group">
+                <label for="role">Role</label>
+                <input id="role" name="role" type="text" placeholder="Director of Operations" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clinicians">Approximate clinician count</label>
+                <select id="clinicians" name="clinicians">
+                  <option value="">Select a range</option>
+                  <option>15–30</option>
+                  <option>31–60</option>
+                  <option>61–100</option>
+                  <option>100+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="interest">Interest</label>
+                <select id="interest" name="interest">
+                  <option value="">Select a service</option>
+                  <option>Clinician payout billing</option>
+                  <option>Practice IT services</option>
+                  <option>Both</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">How can we help?</label>
+              <textarea id="message" name="message" required placeholder="Describe the payout or IT need at a practice level. Do not include patient names, dates of service, or other PHI."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%">Send inquiry</button>
+            <p class="form-note">You can also email <a href="mailto:andrew@andrewjayconsulting.com">andrew@andrewjayconsulting.com</a>. This form is not a channel for protected health information.</p>
+          </form>
+          <div class="form-success" id="form-success">
+            <h3>Inquiry sent</h3>
+            <p>Thank you. We will follow up using the email you provided.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">Andrew Jay Consulting</div>
+      <p>© 2026 Andrew Jay Consulting. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#scope">Scope</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="mailto:andrew@andrewjayconsulting.com">Email</a></li>
+      </ul>
     </div>
   </footer>
 
-  <!-- ===== JAVASCRIPT ===== -->
   <script>
-    // ─── TRANSLATIONS (meta + dynamic content) ───────────────────────────────
-    const META = {
-      en: {
-        title:       'Andrew Jay Consulting — Practical AI for Small Businesses',
-        description: 'I design and implement AI and automation solutions for small businesses that want to save time, respond faster, and reduce manual work. Production-ready systems connected to real workflows.',
-        ogTitle:     'Andrew Jay Consulting — Practical AI for Small Businesses',
-        ogDesc:      'AI and automation built for real operations. WhatsApp assistants, document processing, custom AI assistants, CRM automation, and more.',
-      },
-      es: {
-        title:       'Andrew Jay Consulting — IA práctica para pequeñas empresas',
-        description: 'Diseño e implemento soluciones de IA y automatización para pequeñas empresas que quieren ahorrar tiempo, responder más rápido y operar con menos trabajo manual. Sistemas listos para producción.',
-        ogTitle:     'Andrew Jay Consulting — IA práctica para pequeñas empresas',
-        ogDesc:      'IA y automatización orientadas a operación real. Asistentes por WhatsApp, procesamiento de documentos, asistentes con IA, automatización comercial y más.',
-      }
-    };
+    const header = document.getElementById("header");
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
 
-    // ─── LANGUAGE SWITCH ─────────────────────────────────────────────────────
-    function setLang(lang) {
-      const html = document.documentElement;
-      html.lang = lang;
-      html.dataset.lang = lang;
-
-      // Toggle active button styles
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-
-      // Swap all data-en / data-es text nodes
-      document.querySelectorAll('[data-en]').forEach(el => {
-        const raw = el.getAttribute('data-' + lang);
-        if (raw !== null) el.innerHTML = raw;
-      });
-
-      // Swap placeholder attributes
-      document.querySelectorAll('[data-en-placeholder]').forEach(el => {
-        const ph = el.getAttribute('data-' + lang + '-placeholder');
-        if (ph) el.placeholder = ph;
-      });
-
-      // Update meta tags
-      const m = META[lang];
-      document.title = m.title;
-      document.getElementById('meta-desc').content  = m.description;
-      document.getElementById('og-title').content   = m.ogTitle;
-      document.getElementById('og-desc').content    = m.ogDesc;
-      document.getElementById('tw-title').content   = m.ogTitle;
-      document.getElementById('tw-desc').content    = m.ogDesc;
-
-      // Persist preference
-      try { localStorage.setItem('ajc-lang', lang); } catch(_) {}
-    }
-
-    // ─── RESTORE SAVED LANG ──────────────────────────────────────────────────
-    (function () {
-      let saved;
-      try { saved = localStorage.getItem('ajc-lang'); } catch(_) {}
-      if (saved === 'es') setLang('es');
-    })();
-
-    // ─── NAVBAR SCROLL SHADOW ────────────────────────────────────────────────
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 8);
     }, { passive: true });
 
-    // ─── HAMBURGER MENU ──────────────────────────────────────────────────────
-    function toggleMenu() {
-      const btn = document.getElementById('hamburger');
-      const nav = document.getElementById('mobile-nav');
-      const open = nav.classList.toggle('open');
-      btn.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', open);
-    }
-
-    // ─── INTERSECTION OBSERVER (fade-up) ─────────────────────────────────────
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.fade-up').forEach((el, i) => {
-      // Stagger siblings within the same parent
-      const siblings = el.parentElement.querySelectorAll('.fade-up');
-      const idx = Array.from(siblings).indexOf(el);
-      el.style.transitionDelay = `${idx * 80}ms`;
-      fadeObserver.observe(el);
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      menuBtn.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
 
-    // ─── METRIC BARS ─────────────────────────────────────────────────────────
-    const barObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('.metric-fill').forEach(bar => {
-            bar.style.width = bar.dataset.width + '%';
-          });
-          barObserver.unobserve(entry.target);
-        }
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuBtn.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
       });
-    }, { threshold: 0.4 });
+    });
 
-    document.querySelectorAll('.about-box').forEach(el => barObserver.observe(el));
-
-    // ─── CONTACT FORM SUBMIT ─────────────────────────────────────────────────
-    document.getElementById('contact-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const form = e.target;
-      const btn  = form.querySelector('button[type="submit"]');
-      const lang = document.documentElement.dataset.lang || 'en';
-
-      btn.disabled = true;
-      btn.querySelector('span').textContent = lang === 'es' ? 'Enviando…' : 'Sending…';
+    document.getElementById("contact-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const button = form.querySelector("button[type='submit']");
+      button.disabled = true;
+      button.textContent = "Sending…";
 
       try {
-        const res = await fetch(form.action, {
-          method: 'POST',
+        const response = await fetch(form.action, {
+          method: "POST",
           body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
+          headers: { Accept: "application/json" }
         });
-        if (res.ok) {
-          form.style.display = 'none';
-          document.getElementById('form-success').style.display = 'block';
-          // Apply current lang to success text
-          document.querySelectorAll('#form-success [data-en]').forEach(el => {
-            el.innerHTML = el.getAttribute('data-' + lang) || el.innerHTML;
-          });
-        } else {
-          throw new Error('Server error');
-        }
-      } catch(_) {
-        // Fallback: open mailto
-        const name    = encodeURIComponent(form.name.value);
-        const msg     = encodeURIComponent(form.message.value);
-        const subject = encodeURIComponent(lang === 'es' ? 'Consulta desde el sitio web' : 'Website Inquiry');
-        window.location.href = `mailto:andrew@andrewjayconsulting.com?subject=${subject}&body=${msg}`;
-        btn.disabled = false;
-        btn.querySelector('span').textContent = lang === 'es' ? 'Enviar consulta' : 'Send inquiry';
+        if (!response.ok) throw new Error("Form submission failed");
+        form.style.display = "none";
+        document.getElementById("form-success").style.display = "block";
+      } catch (_) {
+        const subject = encodeURIComponent("Website inquiry");
+        const body = encodeURIComponent(form.message.value);
+        window.location.href = `mailto:andrew@andrewjayconsulting.com?subject=${subject}&body=${body}`;
+        button.disabled = false;
+        button.textContent = "Send inquiry";
       }
     });
   </script>
-
 </body>
 </html>
