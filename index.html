@@ -3,566 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clinician Payout Billing for Behavioral Health Practices | Andrew Jay Consulting</title>
-  <meta name="description" content="Clinician payout billing, therapist compensation reconciliation, and practice IT for behavioral health groups nationwide. HIPAA-compliant. Not insurance claims." />
+  <title>Clinician Payout Reconciliation | Andrew Jay Consulting</title>
+  <meta name="description" content="Clinician payout reconciliation for behavioral health group practices. I calculate W-2 and 1099 pay from EHR exports, then send payment reports and pay statements." />
   <meta name="robots" content="index, follow" />
+  <meta name="author" content="Andrew Scheuer" />
+  <meta name="theme-color" content="#16324a" />
   <link rel="canonical" href="https://andrewjayconsulting.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Andrew Jay Consulting" />
   <meta property="og:url" content="https://andrewjayconsulting.com/" />
-  <meta property="og:title" content="Clinician Payout Billing for Behavioral Health Practices | Andrew Jay Consulting" />
-  <meta property="og:description" content="Clinician payout billing, compensation reconciliation, and behavioral health practice IT for multi-clinician group practices across the United States." />
+  <meta property="og:title" content="Clinician Payout Reconciliation | Andrew Jay Consulting" />
+  <meta property="og:description" content="Clinician payout reconciliation for behavioral health group practices. W-2 and 1099 pay from EHR exports, payment reports, and per-clinician pay statements." />
   <meta property="og:image" content="https://andrewjayconsulting.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Andrew Jay Consulting: clinician payout billing and behavioral health practice IT" />
+  <meta property="og:image:alt" content="Andrew Jay Consulting: clinician payout reconciliation and behavioral health IT support" />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Clinician Payout Billing for Behavioral Health Practices | Andrew Jay Consulting" />
-  <meta name="twitter:description" content="Clinician payout billing, therapist compensation reconciliation, and behavioral health practice IT for group practices nationwide." />
+  <meta name="twitter:title" content="Clinician Payout Reconciliation | Andrew Jay Consulting" />
+  <meta name="twitter:description" content="Clinician payout reconciliation for behavioral health group practices. Payment reports and per-clinician pay statements from EHR and billing exports." />
   <meta name="twitter:image" content="https://andrewjayconsulting.com/og-image.png" />
-  <meta name="twitter:image:alt" content="Andrew Jay Consulting: clinician payout billing and behavioral health practice IT" />
+  <meta name="twitter:image:alt" content="Andrew Jay Consulting: clinician payout reconciliation and behavioral health IT support" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="og-image.png" />
+  <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/og-image.png" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy: #16324a;
-      --navy-deep: #0f2436;
-      --slate: #3d4f61;
-      --ink: #1c2834;
-      --muted: #5b6b7a;
-      --line: #ddd6cc;
-      --line-strong: #c9c0b4;
-      --offwhite: #f6f3ee;
-      --cream: #fbf9f6;
-      --white: #ffffff;
-      --teal: #2f6f68;
-      --teal-deep: #245750;
-      --teal-soft: #e6f0ee;
-      --sage: #6d8a78;
-      --warn: #8a4b2f;
-      --warn-soft: #f6ece6;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(22, 50, 74, 0.08);
-      --max: 1120px;
-    }
-
-    html { scroll-behavior: smooth; }
-    section, .hero { scroll-margin-top: 72px; }
-
-    body {
-      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.65;
-      font-size: 17px;
-    }
-
-    img, svg { display: block; max-width: 100%; }
-    a { color: var(--teal-deep); text-decoration: none; }
-    a:hover { color: var(--navy); }
-
-    .skip-link {
-      position: absolute;
-      left: 16px;
-      top: -48px;
-      background: var(--navy);
-      color: var(--white);
-      padding: 8px 12px;
-      z-index: 2000;
-      border-radius: 6px;
-    }
-    .skip-link:focus { top: 12px; }
-
-    .container {
-      width: min(100% - 40px, var(--max));
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 12px;
-    }
-
-    h1, h2, h3 {
-      font-family: "Source Serif 4", Georgia, serif;
-      color: var(--navy-deep);
-      line-height: 1.2;
-      font-weight: 600;
-    }
-
-    h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); margin-bottom: 14px; }
-    h3 { font-size: 1.2rem; }
-
-    .lead {
-      color: var(--slate);
-      font-size: 1.08rem;
-      max-width: 640px;
-    }
-
-    /* NAV */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(251, 249, 246, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-    }
-    .site-header.scrolled { border-bottom-color: var(--line); }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 72px;
-      gap: 20px;
-    }
-    .logo {
-      font-family: "Source Serif 4", Georgia, serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--navy-deep);
-      letter-spacing: -0.02em;
-    }
-    .logo span { color: var(--teal); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--slate);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .nav-links a:hover { color: var(--navy); }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      background: var(--navy);
-      color: var(--white) !important;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .nav-cta:hover { background: var(--navy-deep); color: var(--white) !important; }
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      width: 42px;
-      height: 42px;
-      cursor: pointer;
-    }
-    .menu-btn span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--navy);
-      margin: 4px auto;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .menu-btn.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-    .menu-btn.open span:nth-child(2) { opacity: 0; }
-    .menu-btn.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-    .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--line);
-      background: var(--cream);
-      padding: 12px 0 20px;
-    }
-    .mobile-nav.open { display: block; }
-    .mobile-nav a {
-      display: block;
-      padding: 12px 0;
-      color: var(--navy);
-      font-weight: 600;
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* HERO */
-    .hero {
-      padding: 72px 0 64px;
-      background:
-        radial-gradient(ellipse 70% 50% at 100% 0%, rgba(47, 111, 104, 0.12), transparent 60%),
-        linear-gradient(180deg, var(--offwhite) 0%, var(--cream) 100%);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-    .hero-sub {
-      color: var(--slate);
-      font-size: 1.15rem;
-      max-width: 560px;
-      margin-bottom: 28px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-radius: 9px;
-      padding: 13px 20px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-primary {
-      background: var(--navy);
-      color: var(--white);
-    }
-    .btn-primary:hover { background: var(--navy-deep); color: var(--white); }
-    .btn-secondary {
-      background: transparent;
-      color: var(--navy);
-      border-color: var(--line-strong);
-    }
-    .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
-    .hero-points {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    .hero-points span::before {
-      content: "";
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--teal);
-      margin-right: 8px;
-      vertical-align: middle;
-    }
-    .hero-panel {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 28px;
-    }
-    .pillar-mini {
-      padding: 16px 0;
-      border-top: 1px solid var(--line);
-    }
-    .pillar-mini:first-of-type { border-top: 0; padding-top: 0; }
-    .pillar-mini strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .pillar-mini p { color: var(--muted); font-size: 0.95rem; }
-
-    /* SECTIONS */
-    section { padding: 84px 0; }
-    .section-alt { background: var(--offwhite); }
-    .section-head { margin-bottom: 36px; }
-
-    .cards-3, .cards-2, .cards-4 {
-      display: grid;
-      gap: 18px;
-    }
-    .cards-3 { grid-template-columns: repeat(3, 1fr); }
-    .cards-2 { grid-template-columns: repeat(2, 1fr); }
-    .cards-4 { grid-template-columns: repeat(4, 1fr); }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .card p { color: var(--slate); margin-top: 8px; font-size: 0.98rem; }
-    .icon-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--teal-soft);
-      color: var(--teal-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .serve-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 28px;
-      margin-top: 28px;
-    }
-    .serve-list li {
-      list-style: none;
-      padding-left: 22px;
-      position: relative;
-      color: var(--slate);
-    }
-    .serve-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--sage);
-    }
-
-    .pillars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-    .pillar {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-    }
-    .pillar .tag {
-      display: inline-block;
-      background: var(--teal-soft);
-      color: var(--teal-deep);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .pillar h3 { font-size: 1.55rem; margin-bottom: 12px; }
-    .pillar > p { color: var(--slate); margin-bottom: 18px; }
-    .pillar ul { padding-left: 18px; color: var(--slate); }
-    .pillar li { margin-bottom: 8px; }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .step {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .step-num {
-      font-family: "Source Serif 4", Georgia, serif;
-      color: var(--teal);
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .step p { color: var(--slate); margin-top: 8px; font-size: 0.96rem; }
-
-    .scope {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .scope-card {
-      border-radius: 18px;
-      padding: 28px;
-      border: 1px solid var(--line);
-    }
-    .scope-yes { background: var(--teal-soft); border-color: #c5dbd7; }
-    .scope-no { background: var(--warn-soft); border-color: #e4cfc3; }
-    .scope-card h3 { margin-bottom: 14px; }
-    .scope-card ul { padding-left: 18px; }
-    .scope-card li { margin-bottom: 8px; color: var(--ink); }
-    .scope-note {
-      margin-top: 20px;
-      padding: 16px 18px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--slate);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .trust-card {
-      background: var(--navy);
-      color: #d7e2ea;
-      border-radius: 16px;
-      padding: 26px;
-    }
-    .trust-card h3 { color: var(--white); margin-bottom: 10px; }
-    .trust-card p { color: #c5d2dc; }
-
-    /* CONTACT */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: start;
-    }
-    .contact-detail {
-      display: flex;
-      gap: 12px;
-      margin-top: 16px;
-      color: var(--slate);
-    }
-    .contact-detail strong { display: block; color: var(--navy); }
-    .contact-detail a { text-decoration: underline; text-underline-offset: 3px; }
-    .form-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .phi-notice {
-      background: var(--warn-soft);
-      border: 1px solid #e4cfc3;
-      color: var(--warn);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .form-group { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      padding: 11px 12px;
-      font: inherit;
-      color: var(--ink);
-      background: var(--cream);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(47, 111, 104, 0.28);
-      border-color: var(--teal);
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    .form-note {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .form-note a { text-decoration: underline; text-underline-offset: 3px; }
-    .form-success {
-      display: none;
-      text-align: center;
-      padding: 28px 8px;
-    }
-    .form-success h3 { margin-bottom: 8px; }
-    .form-success p { color: var(--slate); }
-
-    .faq-list { display: grid; gap: 12px; }
-    .faq-item {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-    .faq-item h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .faq-item p { color: var(--slate); }
-    .panel-title {
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 1.15rem;
-      color: var(--navy-deep);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    footer {
-      background: var(--navy-deep);
-      color: #c5d2dc;
-      padding: 36px 0;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .footer-logo {
-      font-family: "Source Serif 4", Georgia, serif;
-      color: var(--white);
-      font-weight: 700;
-    }
-    footer a { color: #d7e2ea; }
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      list-style: none;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid, .pillars, .scope, .contact-grid, .cards-3, .trust-grid, .steps, .cards-4 {
-        grid-template-columns: 1fr;
-      }
-      .cards-2, .serve-list { grid-template-columns: 1fr; }
-      .nav-links, .nav-cta { display: none; }
-      .menu-btn { display: inline-block; }
-      .hero { padding-top: 48px; }
-      section { padding: 64px 0; }
-    }
-    @media (max-width: 640px) {
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .container { width: min(100% - 28px, var(--max)); }
-      .hero-actions .btn { width: 100%; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -573,34 +46,65 @@
         "name": "Andrew Jay Consulting",
         "url": "https://andrewjayconsulting.com/",
         "image": "https://andrewjayconsulting.com/og-image.png",
-        "email": "andrew@andrewjayconsulting.com",
+        "logo": "https://andrewjayconsulting.com/favicon.svg",
+        "email": "Andrew@andrewjayconsulting.com",
         "telephone": "+1-315-627-1952",
-        "description": "Andrew Jay Consulting provides clinician payout billing, therapist compensation reconciliation, and behavioral health practice IT services for multi-clinician group practices nationwide in the United States.",
+        "founder": { "@id": "https://andrewjayconsulting.com/#andrew" },
+        "description": "Andrew Jay Consulting provides clinician payout reconciliation and behavioral health IT support for multi-clinician group practices in the United States outside New York.",
         "areaServed": {
           "@type": "Country",
           "name": "United States"
         },
         "knowsAbout": [
-          "Clinician payout billing",
-          "Therapist compensation reconciliation",
-          "Behavioral health practice IT"
+          "Clinician payout reconciliation",
+          "Behavioral health clinician payroll",
+          "Clinician pay statements",
+          "Behavioral health IT support"
         ],
         "makesOffer": [
-          { "@id": "https://andrewjayconsulting.com/#payout-billing" },
-          { "@id": "https://andrewjayconsulting.com/#practice-it" }
+          { "@id": "https://andrewjayconsulting.com/#payout-reconciliation" },
+          { "@id": "https://andrewjayconsulting.com/#it-support" }
         ]
       },
       {
+        "@type": "Person",
+        "@id": "https://andrewjayconsulting.com/#andrew",
+        "name": "Andrew Scheuer",
+        "jobTitle": "Consultant",
+        "worksFor": { "@id": "https://andrewjayconsulting.com/#organization" },
+        "email": "Andrew@andrewjayconsulting.com",
+        "telephone": "+1-315-627-1952",
+        "url": "https://andrewjayconsulting.com/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://andrewjayconsulting.com/#website",
+        "url": "https://andrewjayconsulting.com/",
+        "name": "Andrew Jay Consulting",
+        "publisher": { "@id": "https://andrewjayconsulting.com/#organization" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://andrewjayconsulting.com/#webpage",
+        "url": "https://andrewjayconsulting.com/",
+        "name": "Clinician Payout Reconciliation | Andrew Jay Consulting",
+        "isPartOf": { "@id": "https://andrewjayconsulting.com/#website" },
+        "about": { "@id": "https://andrewjayconsulting.com/#organization" },
+        "description": "Clinician payout reconciliation for behavioral health group practices, plus behavioral health IT support."
+      },
+      {
         "@type": "Service",
-        "@id": "https://andrewjayconsulting.com/#payout-billing",
-        "name": "Clinician payout billing and compensation reconciliation",
-        "serviceType": "Clinician payout billing",
+        "@id": "https://andrewjayconsulting.com/#payout-reconciliation",
+        "name": "Clinician payout reconciliation",
+        "serviceType": "Clinician payout reconciliation",
+        "url": "https://andrewjayconsulting.com/clinician-payout-reconciliation/",
         "provider": { "@id": "https://andrewjayconsulting.com/#organization" },
         "areaServed": {
           "@type": "Country",
           "name": "United States"
         },
-        "description": "Calculating clinician payouts from session logs, timesheets, license-tier rates, contractor and W-2 pay schedules, and multi-modality schedules, then producing reconciled payout summaries and clinician statements. This service is not insurance claims submission, clearinghouse billing, or denials management.",
+        "description": "Calculating and reconciling W-2 and 1099 clinician pay from EHR and billing exports using service-code rates, then producing payment reports and per-clinician pay statements. This is not insurance claims or denials work.",
         "audience": {
           "@type": "BusinessAudience",
           "audienceType": "Multi-clinician behavioral health and counseling group practices"
@@ -608,15 +112,16 @@
       },
       {
         "@type": "Service",
-        "@id": "https://andrewjayconsulting.com/#practice-it",
-        "name": "Behavioral health practice IT services",
-        "serviceType": "Healthcare practice IT",
+        "@id": "https://andrewjayconsulting.com/#it-support",
+        "name": "Behavioral health IT support",
+        "serviceType": "Behavioral health IT support",
+        "url": "https://andrewjayconsulting.com/behavioral-health-it-support/",
         "provider": { "@id": "https://andrewjayconsulting.com/#organization" },
         "areaServed": {
           "@type": "Country",
           "name": "United States"
         },
-        "description": "Practical IT support for multi-clinician behavioral health and counseling group practices, including internal tools, workflows, automation, integrations, and HIPAA-conscious infrastructure and operations.",
+        "description": "Practical IT support for multi-clinician behavioral health group practices, including tools, workflows, automation, and integrations. Work happens inside HIPAA-compliant systems.",
         "audience": {
           "@type": "BusinessAudience",
           "audienceType": "Multi-clinician behavioral health and counseling group practices"
@@ -628,10 +133,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is clinician payout billing?",
+            "name": "What is clinician payout reconciliation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Clinician payout billing is the work of calculating what each clinician should be paid from session logs, timesheets, license-tier rates, contractor or W-2 pay schedules, and modality schedules, then reconciling those amounts into payout summaries and clinician statements."
+              "text": "It's the work of calculating and reconciling W-2 and 1099 clinician pay from EHR and billing exports, using your service-code rates. You get a payment report and a pay statement for each clinician."
             }
           },
           {
@@ -639,31 +144,31 @@
             "name": "Do you submit insurance claims or manage denials?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Andrew Jay Consulting handles clinician payout billing and practice operations support. We do not submit insurance claims, work clearinghouses, or manage denials."
+              "text": "No. Andrew handles clinician payout reconciliation, not insurance claims or denials."
             }
           },
           {
             "@type": "Question",
-            "name": "Who is this work for?",
+            "name": "Which EHR systems do you work with?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Founders, directors of operations, clinical directors, and practice administrators at multi-clinician behavioral health and counseling group practices, typically with 15 to 100+ licensed clinicians, serving practices nationwide across the United States."
+              "text": "I work with exports from any EHR or practice management system. You send the files your team already pulls for payroll."
             }
           },
           {
             "@type": "Question",
-            "name": "Do you also provide behavioral health practice IT services?",
+            "name": "Does the work happen inside HIPAA-compliant systems?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Alongside clinician payout billing, we provide practical healthcare practice IT support, internal tools and workflows, automation, integrations, and HIPAA-conscious infrastructure and operations."
+              "text": "Yes. Clinician payout reconciliation and IT support happen inside HIPAA-compliant systems. Please don't include PHI or patient information in the website contact form."
             }
           },
           {
             "@type": "Question",
-            "name": "Is clinician payout processing handled in a HIPAA-compliant workflow?",
+            "name": "Do you also provide behavioral health IT support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. All clinician payout processing runs inside a dedicated HIPAA-compliant workflow. Please do not include PHI or patient information in the website contact form."
+              "text": "Yes. Behavioral health IT support is a secondary service. It covers day-to-day IT, internal tools, workflows, automation, and integrations for group practices."
             }
           }
         ]
@@ -677,15 +182,12 @@
 
   <header class="site-header" id="header">
     <div class="container nav">
-      <a class="logo" href="#top">Andrew Jay <span>Consulting</span></a>
+      <a class="logo" href="/">Andrew Jay <span>Consulting</span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#serve">Who we serve</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#process">How it works</a></li>
-          <li><a href="#scope">Scope</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/clinician-payout-reconciliation/">Payout reconciliation</a></li>
+          <li><a href="/behavioral-health-it-support/">IT support</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="#contact" class="nav-cta">Request a consultation</a></li>
         </ul>
       </nav>
@@ -693,16 +195,13 @@
         <span></span><span></span><span></span>
       </button>
     </div>
-    <div class="mobile-nav" id="mobile-nav" aria-label="Mobile">
-      <div class="container">
-        <a href="#serve">Who we serve</a>
-        <a href="#services">Services</a>
-        <a href="#process">How it works</a>
-        <a href="#scope">Scope</a>
-        <a href="#experience">Experience</a>
-        <a href="#faq">FAQ</a>
+    <div class="mobile-nav" id="mobile-nav">
+      <nav class="container" aria-label="Mobile">
+        <a href="/clinician-payout-reconciliation/">Payout reconciliation</a>
+        <a href="/behavioral-health-it-support/">IT support</a>
+        <a href="/faq/">FAQ</a>
         <a href="#contact">Request a consultation</a>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -710,28 +209,30 @@
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Behavioral health group practices · Nationwide</p>
-          <h1 id="hero-heading">Clinician payout billing<br>and behavioral health practice IT.</h1>
-          <p class="hero-sub">Andrew Jay Consulting supports multi-clinician behavioral health and counseling practices with therapist compensation reconciliation and practical IT for the systems those practices run on.</p>
+          <p class="eyebrow">Behavioral health group practices</p>
+          <h1 id="hero-heading">Clinician payout reconciliation for behavioral health practices.</h1>
+          <p class="hero-sub">I calculate W-2 and 1099 clinician pay from your EHR and billing exports, using your service-code rates. You get a payment report and a pay statement for each clinician.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Request a consultation</a>
-            <a class="btn btn-secondary" href="#services">View services</a>
+            <a class="btn btn-secondary" href="/clinician-payout-reconciliation/">See how payouts work</a>
           </div>
           <div class="hero-points">
-            <span>8+ years in clinician payout billing</span>
-            <span>HIPAA-compliant payout workflow</span>
-            <span>Practices across the United States</span>
+            <span>Over eight years of clinician payout billing</span>
+            <span>Work happens inside HIPAA-compliant systems</span>
+            <span>US practices outside New York</span>
           </div>
         </div>
-        <aside class="hero-panel" aria-label="Two service pillars">
-          <p class="panel-title">Two operating pillars</p>
+        <aside class="hero-panel" aria-label="Services">
+          <p class="panel-title">What I do</p>
           <div class="pillar-mini">
-            <strong>Clinician payout billing</strong>
-            <p>Session logs, license-tier rates, contractor and W-2 pay schedules, discrepancy review, and clean clinician statements.</p>
+            <strong>Clinician payout reconciliation</strong>
+            <p>W-2 and 1099 pay, service-code rates, payment reports, and per-clinician pay statements.</p>
+            <p><a href="/clinician-payout-reconciliation/">Payout details</a></p>
           </div>
           <div class="pillar-mini">
-            <strong>Practice IT services</strong>
-            <p>Healthcare practice IT support, internal tools, workflow automation, integrations, and HIPAA-conscious operations.</p>
+            <strong>Behavioral health IT support</strong>
+            <p>Day-to-day IT, tools, workflows, and integrations for group practices.</p>
+            <p><a href="/behavioral-health-it-support/">IT support details</a></p>
           </div>
         </aside>
       </div>
@@ -740,17 +241,17 @@
     <section id="serve" aria-labelledby="serve-heading">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Who we serve</p>
-          <h2 id="serve-heading">Multi-clinician behavioral health practices we serve.</h2>
-          <p class="lead">We work with founders, directors of operations, clinical directors, and practice administrators at behavioral health and counseling groups with 15 to 100+ licensed clinicians.</p>
+          <p class="eyebrow">Who I work with</p>
+          <h2 id="serve-heading">Multi-clinician behavioral health practices.</h2>
+          <p class="lead">I work with founders, operations directors, clinical directors, and practice administrators. Typical groups have 15 to 100+ licensed clinicians. I serve US practices outside New York.</p>
         </div>
         <ul class="serve-list">
-          <li>LCSWs, LMSWs, LMHCs, LMFTs, psychologists, and psychiatric providers</li>
-          <li>Multiple offices, statewide telehealth, and school-based or community programs</li>
-          <li>Tiered licensure rates and mixed contractor / W-2 compensation models</li>
-          <li>Mixed Medicaid, Medicare, and commercial payer environments</li>
-          <li>Pay cycles that depend on session logs, timesheets, and modality schedules</li>
-          <li>Operations teams that need reliable systems as well as accurate payouts</li>
+          <li>Counseling and behavioral health group practices</li>
+          <li>Mixed W-2 and 1099 clinician teams</li>
+          <li>Service-code rate schedules that change by license or role</li>
+          <li>Pay cycles built from EHR and billing exports</li>
+          <li>Teams that need accurate clinician pay statements</li>
+          <li>Practices that also want practical IT support</li>
         </ul>
       </div>
     </section>
@@ -759,33 +260,35 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Services</p>
-          <h2 id="services-heading">Clinician payout billing and healthcare practice IT.</h2>
-          <p class="lead">Clinician payout billing remains a specialized core service. Practice IT sits alongside it so operations leaders can get both compensation accuracy and the systems support those practices need.</p>
+          <h2 id="services-heading">Payout reconciliation first. IT support when you need it.</h2>
+          <p class="lead">Clinician payout reconciliation is the main service. Behavioral health IT support is available if your team also needs help with systems.</p>
         </div>
         <div class="pillars">
           <article class="pillar">
-            <span class="tag">Pillar one</span>
-            <h3>Clinician payout billing and therapist compensation reconciliation</h3>
-            <p>We calculate clinician payouts from the records your practice already produces, flag discrepancies before payday, and deliver summaries leadership and clinicians can trust.</p>
+            <span class="tag">Main service</span>
+            <h3>Clinician payout reconciliation</h3>
+            <p>I calculate and reconcile clinician pay from the exports your practice already produces. I flag mismatches before payday and send reports your team can check.</p>
             <ul>
-              <li>Payout calculation from session logs, timesheets, and modality schedules</li>
-              <li>License-tier rates and contractor / W-2 pay schedules</li>
-              <li>Discrepancy review before funds are released</li>
-              <li>Clean payout summaries and clinician statements</li>
-              <li>A dedicated HIPAA-compliant payout workflow</li>
+              <li>W-2 and 1099 clinician pay</li>
+              <li>Service-code rate schedules</li>
+              <li>Exports from any EHR or practice management system</li>
+              <li>Payment reports and per-clinician pay statements</li>
+              <li>Work inside HIPAA-compliant systems</li>
             </ul>
+            <a class="text-link" href="/clinician-payout-reconciliation/">Read about payout reconciliation</a>
           </article>
           <article class="pillar">
-            <span class="tag">Pillar two</span>
-            <h3>Healthcare practice IT services</h3>
-            <p>We provide practical IT support tailored to multi-clinician behavioral health operations: the tools, workflows, and infrastructure that keep a growing practice running.</p>
+            <span class="tag">Secondary service</span>
+            <h3>Behavioral health IT support</h3>
+            <p>I help group practices keep day-to-day systems usable: tools, workflows, automation, and integrations.</p>
             <ul>
-              <li>Day-to-day healthcare practice IT support</li>
-              <li>Internal tools and operational workflows</li>
-              <li>Automation for repetitive administrative work</li>
-              <li>Integrations between the systems your teams already use</li>
-              <li>HIPAA-conscious infrastructure and operations</li>
+              <li>Day-to-day practice IT support</li>
+              <li>Internal tools and workflows</li>
+              <li>Automation for repetitive admin work</li>
+              <li>Integrations between systems you already use</li>
+              <li>Work inside HIPAA-compliant systems</li>
             </ul>
+            <a class="text-link" href="/behavioral-health-it-support/">Read about IT support</a>
           </article>
         </div>
       </div>
@@ -795,29 +298,29 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How it works</p>
-          <h2 id="process-heading">How clinician payout reconciliation and practice IT work.</h2>
-          <p class="lead">Whether the engagement is payout reconciliation, practice IT, or both, the work follows the same disciplined sequence.</p>
+          <h2 id="process-heading">How a payout cycle runs.</h2>
+          <p class="lead">Each cycle follows the same four steps. If you also need IT support, we start with a consult and a clear scope.</p>
         </div>
         <div class="steps">
           <article class="step">
             <div class="step-num">01</div>
-            <h3>Consultation</h3>
-            <p>We review your practice structure, pay model or systems, and the operational problem you need solved.</p>
+            <h3>Consult</h3>
+            <p>We review your clinician count, W-2 and 1099 mix, and how you currently calculate pay.</p>
           </article>
           <article class="step">
             <div class="step-num">02</div>
-            <h3>Intake</h3>
-            <p>For payouts, we collect session logs, rates, and compensation rules. For IT, we map current tools, access, and workflow gaps.</p>
+            <h3>Collect files</h3>
+            <p>You send EHR or billing exports and your service-code rate schedules. No patient details in the website form.</p>
           </article>
           <article class="step">
             <div class="step-num">03</div>
-            <h3>Work the cycle</h3>
-            <p>We calculate and reconcile clinician payouts, or implement the agreed IT support, automation, or integration work.</p>
+            <h3>Reconcile</h3>
+            <p>I calculate each clinician's pay, check it against the rates, and flag anything that doesn't match.</p>
           </article>
           <article class="step">
             <div class="step-num">04</div>
-            <h3>Delivery</h3>
-            <p>You receive reconciled payout summaries and clinician statements, or a working IT change with a clear handoff for your team.</p>
+            <h3>Deliver</h3>
+            <p>You get a payment report and a pay statement for each clinician.</p>
           </article>
         </div>
       </div>
@@ -826,55 +329,54 @@
     <section class="section-alt" id="scope" aria-labelledby="scope-heading">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Scope clarity</p>
-          <h2 id="scope-heading">Clinician payouts and practice IT. Not insurance claims billing.</h2>
-          <p class="lead">Andrew Jay Consulting handles clinician payout billing and practice operations support. We do not submit insurance claims, work clearinghouses, or manage denials.</p>
+          <p class="eyebrow">Scope</p>
+          <h2 id="scope-heading">Clinician pay, not insurance claims.</h2>
+          <p class="lead">Andrew handles clinician payout reconciliation, not insurance claims or denials.</p>
         </div>
         <div class="scope">
           <article class="scope-card scope-yes">
-            <h3>What we handle</h3>
+            <h3>What I handle</h3>
             <ul>
-              <li>Clinician payout calculation and compensation reconciliation</li>
-              <li>Rate and pay-schedule discrepancy review</li>
-              <li>Payout summaries and clinician statements</li>
-              <li>Practice IT support, internal tools, and workflow automation</li>
-              <li>System integrations and HIPAA-conscious operations</li>
+              <li>Clinician payout reconciliation for W-2 and 1099 clinicians</li>
+              <li>Service-code rate and pay schedule checks</li>
+              <li>Payment reports and per-clinician pay statements</li>
+              <li>Behavioral health IT support, tools, and workflows</li>
             </ul>
           </article>
           <article class="scope-card scope-no">
-            <h3>What we do not handle</h3>
+            <h3>What I don't handle</h3>
             <ul>
               <li>Insurance claims submission</li>
               <li>Clearinghouse billing</li>
               <li>Denials management or appeals</li>
-              <li>Payer credentialing or revenue-cycle claims follow-up</li>
-              <li>Clinical care or treatment decisions</li>
+              <li>Payer credentialing</li>
+              <li>Clinical care decisions</li>
             </ul>
           </article>
         </div>
-        <p class="scope-note">If your team needs help getting clinicians paid accurately, or keeping practice systems reliable, that is the work we take on. Insurance billing is a separate function and stays outside our scope.</p>
+        <p class="scope-note">If you need clinicians paid accurately from your billing exports, that's the work I take on. Insurance billing stays with your billing team.</p>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Experience &amp; compliance</p>
-          <h2 id="experience-heading">8+ years of clinician payout billing, with a HIPAA-conscious operating standard.</h2>
-          <p class="lead">The payout work is grounded in more than eight years of hands-on clinician compensation billing for high-volume behavioral health practices. IT work follows the same operational caution around sensitive practice data.</p>
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-heading">Over eight years of clinician payout billing.</h2>
+          <p class="lead">I have over eight years of experience handling clinician payout billing for multi-clinician behavioral health and counseling group practices.</p>
         </div>
         <div class="trust-grid">
           <article class="trust-card">
-            <h3>8+ years of payout billing</h3>
-            <p>Hands-on experience managing clinician payout billing for high-volume behavioral health practices, including tiered rates, mixed employment models, and multi-modality schedules.</p>
+            <h3>Payout billing experience</h3>
+            <p>I've handled clinician payout billing for group practices with mixed W-2 and 1099 teams, service-code rates, and recurring pay cycles.</p>
           </article>
           <article class="trust-card">
-            <h3>HIPAA-compliant payout workflow</h3>
-            <p>All clinician payout processing runs inside a dedicated HIPAA-compliant workflow. Practice IT work is handled with HIPAA-conscious infrastructure and access practices.</p>
+            <h3>HIPAA-compliant systems</h3>
+            <p>Payout work and IT support happen inside HIPAA-compliant systems. Please don't send patient information through the website form.</p>
           </article>
           <article class="trust-card">
-            <h3>Pay-cycle reliability</h3>
-            <p>The goal of each payout cycle is a reconciled result: discrepancies flagged, summaries prepared, and clinician statements ready for a dependable turnaround.</p>
+            <h3>Clear pay-cycle output</h3>
+            <p>Each cycle ends with a payment report and a pay statement for each clinician, so leadership and clinicians can check the numbers.</p>
           </article>
         </div>
       </div>
@@ -884,31 +386,32 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
-          <h2 id="faq-heading">Common questions about clinician payout billing and practice IT.</h2>
-          <p class="lead">Short answers for practice leaders comparing payout support, insurance billing, and healthcare practice IT.</p>
+          <h2 id="faq-heading">Common questions.</h2>
+          <p class="lead">Short answers on payout reconciliation, claims, systems, and IT support.</p>
         </div>
         <div class="faq-list">
           <article class="faq-item">
-            <h3>What is clinician payout billing?</h3>
-            <p>Clinician payout billing is the work of calculating what each clinician should be paid from session logs, timesheets, license-tier rates, contractor or W-2 pay schedules, and modality schedules, then reconciling those amounts into payout summaries and clinician statements.</p>
+            <h3>What is clinician payout reconciliation?</h3>
+            <p>It's the work of calculating and reconciling W-2 and 1099 clinician pay from EHR and billing exports, using your service-code rates. You get a payment report and a pay statement for each clinician.</p>
           </article>
           <article class="faq-item">
             <h3>Do you submit insurance claims or manage denials?</h3>
-            <p>No. Andrew Jay Consulting handles clinician payout billing and practice operations support. We do not submit insurance claims, work clearinghouses, or manage denials.</p>
+            <p>No. Andrew handles clinician payout reconciliation, not insurance claims or denials.</p>
           </article>
           <article class="faq-item">
-            <h3>Who is this work for?</h3>
-            <p>Founders, directors of operations, clinical directors, and practice administrators at multi-clinician behavioral health and counseling group practices, typically with 15 to 100+ licensed clinicians, serving practices nationwide across the United States.</p>
+            <h3>Which EHR systems do you work with?</h3>
+            <p>I work with exports from any EHR or practice management system. You send the files your team already pulls for payroll.</p>
           </article>
           <article class="faq-item">
-            <h3>Do you also provide behavioral health practice IT services?</h3>
-            <p>Yes. Alongside clinician payout billing, we provide practical healthcare practice IT support, internal tools and workflows, automation, integrations, and HIPAA-conscious infrastructure and operations.</p>
+            <h3>Does the work happen inside HIPAA-compliant systems?</h3>
+            <p>Yes. Clinician payout reconciliation and IT support happen inside HIPAA-compliant systems. Please don't include PHI or patient information in the website contact form.</p>
           </article>
           <article class="faq-item">
-            <h3>Is clinician payout processing handled in a HIPAA-compliant workflow?</h3>
-            <p>Yes. All clinician payout processing runs inside a dedicated HIPAA-compliant workflow. Please do not include PHI or patient information in the website contact form.</p>
+            <h3>Do you also provide behavioral health IT support?</h3>
+            <p>Yes. Behavioral health IT support is a secondary service. It covers day-to-day IT, internal tools, workflows, automation, and integrations for group practices.</p>
           </article>
         </div>
+        <a class="more-link" href="/faq/">See all FAQs</a>
       </div>
     </section>
 
@@ -917,11 +420,23 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h2 id="contact-heading">Request a consultation.</h2>
-          <p class="lead">Tell us about your practice, clinician count, and whether you need payout billing, IT support, or both. The first conversation is used to understand fit and next steps.</p>
+          <p class="lead">Tell me about your practice, clinician count, and whether you need payout reconciliation, IT support, or both.</p>
+          <div class="contact-detail">
+            <div>
+              <strong>Andrew Scheuer</strong>
+              Andrew Jay Consulting
+            </div>
+          </div>
           <div class="contact-detail">
             <div>
               <strong>Email</strong>
-              <a href="mailto:andrew@andrewjayconsulting.com">andrew@andrewjayconsulting.com</a>
+              <a href="mailto:Andrew@andrewjayconsulting.com">Andrew@andrewjayconsulting.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:+13156271952">(315) 627-1952</a>
             </div>
           </div>
           <div class="contact-detail">
@@ -933,14 +448,14 @@
           <div class="contact-detail">
             <div>
               <strong>Coverage</strong>
-              Serving behavioral health group practices nationwide across the United States.
+              US multi-clinician behavioral health practices outside New York.
             </div>
           </div>
         </div>
 
         <div class="form-card">
           <div class="phi-notice" role="note">
-            Please do not include PHI or any patient information in this form. Share only practice-level details needed to start a conversation.
+            Please don't include PHI or any patient information in this form. Share only practice-level details.
           </div>
           <form id="contact-form" action="https://formspree.io/f/xlgppaej" method="POST" aria-label="Practice consultation inquiry form">
             <div class="form-row">
@@ -968,9 +483,9 @@
                 <label for="clinicians">Approximate clinician count</label>
                 <select id="clinicians" name="clinicians">
                   <option value="">Select a range</option>
-                  <option>15–30</option>
-                  <option>31–60</option>
-                  <option>61–100</option>
+                  <option>15-30</option>
+                  <option>31-60</option>
+                  <option>61-100</option>
                   <option>100+</option>
                 </select>
               </div>
@@ -978,22 +493,22 @@
                 <label for="interest">Interest</label>
                 <select id="interest" name="interest">
                   <option value="">Select a service</option>
-                  <option>Clinician payout billing</option>
-                  <option>Practice IT services</option>
+                  <option>Clinician payout reconciliation</option>
+                  <option>Behavioral health IT support</option>
                   <option>Both</option>
                 </select>
               </div>
             </div>
             <div class="form-group">
-              <label for="message">How can we help?</label>
-              <textarea id="message" name="message" required placeholder="Describe the payout or IT need at a practice level. Do not include patient names, dates of service, or other PHI."></textarea>
+              <label for="message">How can I help?</label>
+              <textarea id="message" name="message" required placeholder="Describe the payout or IT need at a practice level. Don't include patient names, dates of service, or other PHI."></textarea>
             </div>
             <button class="btn btn-primary" type="submit" style="width:100%">Send inquiry</button>
-            <p class="form-note">You can also email <a href="mailto:andrew@andrewjayconsulting.com">andrew@andrewjayconsulting.com</a>. This form is not a channel for protected health information.</p>
+            <p class="form-note">You can also email <a href="mailto:Andrew@andrewjayconsulting.com">Andrew@andrewjayconsulting.com</a>. This form isn't a channel for protected health information.</p>
           </form>
           <div class="form-success" id="form-success">
             <h3>Inquiry sent</h3>
-            <p>Thank you. We will follow up using the email you provided.</p>
+            <p>Thanks. I'll follow up using the email you provided.</p>
           </div>
         </div>
       </div>
@@ -1002,67 +517,21 @@
 
   <footer>
     <div class="container footer-inner">
-      <div class="footer-logo">Andrew Jay Consulting</div>
+      <div class="footer-brand">
+        <div class="footer-logo">Andrew Jay Consulting</div>
+        <p class="footer-meta">Andrew Scheuer · <a href="https://andrewjayconsulting.com/">andrewjayconsulting.com</a></p>
+      </div>
       <p>© 2026 Andrew Jay Consulting. All rights reserved.</p>
       <ul class="footer-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#scope">Scope</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="/clinician-payout-reconciliation/">Payout reconciliation</a></li>
+        <li><a href="/behavioral-health-it-support/">IT support</a></li>
+        <li><a href="/faq/">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="mailto:andrew@andrewjayconsulting.com">Email</a></li>
+        <li><a href="mailto:Andrew@andrewjayconsulting.com">Email</a></li>
       </ul>
     </div>
   </footer>
 
-  <script>
-    const header = document.getElementById("header");
-    const menuBtn = document.getElementById("menu-btn");
-    const mobileNav = document.getElementById("mobile-nav");
-
-    window.addEventListener("scroll", () => {
-      header.classList.toggle("scrolled", window.scrollY > 8);
-    }, { passive: true });
-
-    menuBtn.addEventListener("click", () => {
-      const open = mobileNav.classList.toggle("open");
-      menuBtn.classList.toggle("open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.remove("open");
-        menuBtn.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.setAttribute("aria-label", "Open menu");
-      });
-    });
-
-    document.getElementById("contact-form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const form = event.target;
-      const button = form.querySelector("button[type='submit']");
-      button.disabled = true;
-      button.textContent = "Sending…";
-
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        });
-        if (!response.ok) throw new Error("Form submission failed");
-        form.style.display = "none";
-        document.getElementById("form-success").style.display = "block";
-      } catch (_) {
-        const subject = encodeURIComponent("Website inquiry");
-        const body = encodeURIComponent(form.message.value);
-        window.location.href = `mailto:andrew@andrewjayconsulting.com?subject=${subject}&body=${body}`;
-        button.disabled = false;
-        button.textContent = "Send inquiry";
-      }
-    });
-  </script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>
