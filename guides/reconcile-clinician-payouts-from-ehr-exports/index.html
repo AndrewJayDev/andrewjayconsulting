@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reconcile W-2 &amp; 1099 Clinician Payouts From EHR Exports | Andrew Jay Consulting</title>
+  <meta name="description" content="Step-by-step guide to reconciling W-2 and 1099 clinician payouts from any EHR export using service-code rate schedules and audit-ready pay reports." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Andrew Scheuer" />
+  <meta name="theme-color" content="#16324a" />
+  <link rel="canonical" href="https://andrewjayconsulting.com/guides/reconcile-clinician-payouts-from-ehr-exports/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Andrew Jay Consulting" />
+  <meta property="og:url" content="https://andrewjayconsulting.com/guides/reconcile-clinician-payouts-from-ehr-exports/" />
+  <meta property="og:title" content="Reconcile W-2 &amp; 1099 Clinician Payouts From EHR Exports | Andrew Jay Consulting" />
+  <meta property="og:description" content="Step-by-step guide to reconciling W-2 and 1099 clinician payouts from any EHR export using service-code rate schedules and audit-ready pay reports." />
+  <meta property="og:image" content="https://andrewjayconsulting.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Andrew Jay Consulting: clinician payout reconciliation and behavioral health IT support" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="Andrew Scheuer" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reconcile W-2 &amp; 1099 Clinician Payouts From EHR Exports | Andrew Jay Consulting" />
+  <meta name="twitter:description" content="Step-by-step guide to reconciling W-2 and 1099 clinician payouts from any EHR export using service-code rate schedules and audit-ready pay reports." />
+  <meta name="twitter:image" content="https://andrewjayconsulting.com/og-image.png" />
+  <meta name="twitter:image:alt" content="Andrew Jay Consulting: clinician payout reconciliation and behavioral health IT support" />
+
+  <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/og-image.png" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://andrewjayconsulting.com/guides/reconcile-clinician-payouts-from-ehr-exports/#article",
+        "headline": "How to Reconcile W-2 and 1099 Clinician Payouts From Any EHR Export",
+        "description": "Step-by-step guide to reconciling W-2 and 1099 clinician payouts from any EHR export using service-code rate schedules and audit-ready pay reports.",
+        "image": "https://andrewjayconsulting.com/og-image.png",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "@id": "https://andrewjayconsulting.com/#andrew",
+          "name": "Andrew Scheuer",
+          "url": "https://andrewjayconsulting.com/"
+        },
+        "publisher": {
+          "@type": "ProfessionalService",
+          "@id": "https://andrewjayconsulting.com/#organization",
+          "name": "Andrew Jay Consulting",
+          "url": "https://andrewjayconsulting.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://andrewjayconsulting.com/favicon.svg"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://andrewjayconsulting.com/guides/reconcile-clinician-payouts-from-ehr-exports/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://andrewjayconsulting.com/guides/reconcile-clinician-payouts-from-ehr-exports/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://andrewjayconsulting.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://andrewjayconsulting.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Reconcile W-2 and 1099 Clinician Payouts From EHR Exports",
+            "item": "https://andrewjayconsulting.com/guides/reconcile-clinician-payouts-from-ehr-exports/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="logo" href="/">Andrew Jay <span>Consulting</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/clinician-payout-reconciliation/">Payout reconciliation</a></li>
+          <li><a href="/behavioral-health-it-support/">IT support</a></li>
+          <li><a href="/guides/" aria-current="page">Guides</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/#contact" class="nav-cta">Request a consultation</a></li>
+        </ul>
+      </nav>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <nav class="container" aria-label="Mobile">
+        <a href="/clinician-payout-reconciliation/">Payout reconciliation</a>
+        <a href="/behavioral-health-it-support/">IT support</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#contact">Request a consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero guide-hero" aria-labelledby="page-heading">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li aria-current="page">EHR export reconciliation</li>
+          </ol>
+        </nav>
+        <p class="eyebrow">Guide</p>
+        <h1 id="page-heading">How to Reconcile W-2 and 1099 Clinician Payouts From Any EHR Export</h1>
+      </div>
+    </section>
+
+    <section class="guide-body" aria-labelledby="page-heading">
+      <div class="container">
+        <article class="prose">
+          <p>Running a multi-clinician behavioral health practice gets much more complex once your team includes a mix of W-2 employees, 1099 contractors, provisionally licensed clinicians, and independently licensed providers. Add different rates by service code, occasional bonuses, and supervision stipends, and a quick pay-period calculation can easily turn into a multi-hour spreadsheet project.</p>
+          <p>The good news is you don't need a special EHR plugin to run a clean, repeatable pay cycle. You can reconcile clinician payouts accurately from any EHR or practice management export if you follow a structured workflow.</p>
+
+          <h2>Step 1: Pull a Clean, Consistent EHR Export</h2>
+          <p>Every reliable pay run starts with pulling the exact same report structure from your EHR or billing platform for the defined pay period. Whether your practice pays based on sessions rendered or payments collected, lock in your cutoff rules before you export.</p>
+          <p>Make sure your export includes the core fields needed to verify every line item:</p>
+          <ul>
+            <li>Clinician name or provider ID</li>
+            <li>Date of service</li>
+            <li>Service code (CPT code) and service description</li>
+            <li>Units or session duration, when applicable</li>
+            <li>Status indicator (such as signed note, billed, or paid, depending on your pay policy)</li>
+          </ul>
+          <p>Keep these raw exports inside HIPAA-compliant systems from the moment you download them. Because they contain PHI, they shouldn't sit in standard email threads or personal cloud folders.</p>
+
+          <h2>Step 2: Map Export Columns to Service-Code Rate Schedules</h2>
+          <p>Different EHRs label and order their columns differently, and some platforms change report headers after updates. Rather than rebuilding formulas from scratch every pay period, map your export's configurable columns to a clean set of per-clinician service-code rate schedules.</p>
+          <p>Each clinician's schedule should clearly reflect:</p>
+          <ul>
+            <li>Their classification (W-2 employee vs. 1099 contractor)</li>
+            <li>Their license level and pay tier</li>
+            <li>The exact dollar rate for each service code they provide (intakes, 45-minute sessions, 60-minute sessions, group sessions, assessments, and so on)</li>
+          </ul>
+          <p>When rate schedules live in one structured place instead of buried inside nested spreadsheet formulas, updating a single clinician's rate after a license upgrade or annual review takes seconds instead of risking broken links across an entire workbook.</p>
+
+          <h2>Step 3: Add Ad Hoc Line Items With Clear Dates</h2>
+          <p>Real-world group practices rarely have a pay period with only standard clinical sessions. You'll almost always have one-off items to include, such as:</p>
+          <ul>
+            <li>Clinical supervision hours</li>
+            <li>Bonuses or productivity incentives</li>
+            <li>Training or licensing stipends</li>
+            <li>Administrative meetings or onboarding pay</li>
+            <li>Prior-period adjustments for late-signed notes</li>
+          </ul>
+          <p>Record every ad hoc item as its own line with a specific date, a short description, and the exact amount. Never roll adjustments into a clinical session rate or bury them in an unexplained total. Putting dates on ad hoc items makes it easy to verify you didn't miss one or accidentally pay it twice next period.</p>
+
+          <h2>Step 4: Review Exceptions Before Finalizing</h2>
+          <p>Before you generate reports, run a quick exception check:</p>
+          <ul>
+            <li>Are there any unfamiliar service codes that don't have a rate assigned yet?</li>
+            <li>Are any sessions missing a clinician name or date of service?</li>
+            <li>Do any clinicians have unusually high or low session counts compared to their normal schedule?</li>
+          </ul>
+          <p>Catching a missing rate or duplicate export row here takes two minutes. Fixing it after payroll or ACH has already gone out takes much longer and creates avoidable friction with your team.</p>
+
+          <h2>Step 5: Generate Your Payment Report and Per-Clinician Statements</h2>
+          <p>Once the numbers check out, produce two separate outputs:</p>
+          <ol>
+            <li><strong>An external payment report for payroll or ACH.</strong> This summary shows each clinician's name, W-2 or 1099 status, and exact total payout so your payroll system or bank can issue payments cleanly without needing raw session PHI.</li>
+            <li><strong>Individual per-clinician pay statements.</strong> Each provider receives an itemized breakdown of their own dates of service, service codes, descriptions, rates, and dated ad hoc items, with zero visibility into other clinicians' data.</li>
+          </ol>
+
+          <h2>Working Alongside Your Existing Insurance Biller</h2>
+          <p>Reconciling clinician payouts is a separate discipline from insurance billing. Your existing billing team can stay focused on claims, clearinghouse rejections, and payer follow-up while clinician payout reconciliation runs cleanly off the exports your system already generates.</p>
+          <p>At Andrew Jay Consulting, I have over eight years of experience handling clinician payout billing for multi-clinician behavioral health and counseling group practices across the US (outside New York). Working inside HIPAA-compliant systems with exports from any EHR or practice management system, I handle the full reconciliation and deliver audit-ready payment reports for your external payroll or ACH run plus individual per-clinician pay statements.</p>
+          <p>If you're ready to hand off pay-week reconciliation without changing your EHR or your insurance biller, see how it works at <a href="/clinician-payout-reconciliation/">/clinician-payout-reconciliation/</a>. You can request a consultation through the form on <a href="/">andrewjayconsulting.com</a> or call Andrew Scheuer at <a href="tel:+13156271952">(315) 627-1952</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-alt" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="related-heading">Related guides</h2>
+        </div>
+        <div class="cards-2">
+          <article class="card guide-card">
+            <h3>HIPAA Security in Clinician Payout Reconciliation</h3>
+            <p>Learn how group practices keep clinician payout reconciliation secure inside HIPAA-compliant systems.</p>
+            <a class="text-link" href="/guides/hipaa-security-clinician-payout-reconciliation/">Read the HIPAA security guide</a>
+          </article>
+          <article class="card guide-card">
+            <h3>Clinician Payment Transparency in Group Practices</h3>
+            <p>See how itemized per-clinician pay statements cut payroll questions and help retain W-2 and 1099 staff.</p>
+            <a class="text-link" href="/guides/clinician-payment-transparency/">Read the payment transparency guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-band">
+          <h2 id="cta-heading">Need help with the next pay cycle?</h2>
+          <p>Tell me your clinician count and how you currently calculate pay. I'll let you know if this is a fit.</p>
+          <a class="btn btn-primary" href="/#contact">Request a consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Andrew Jay Consulting</div>
+        <p class="footer-meta">Andrew Scheuer · <a href="https://andrewjayconsulting.com/">andrewjayconsulting.com</a></p>
+      </div>
+      <p>© 2026 Andrew Jay Consulting. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="/clinician-payout-reconciliation/">Payout reconciliation</a></li>
+        <li><a href="/behavioral-health-it-support/">IT support</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="mailto:Andrew@andrewjayconsulting.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
